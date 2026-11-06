@@ -1,0 +1,142 @@
+/* =========================================================
+   CATALOGUE — La Médicale de Tunisie
+   Pour modifier un prix : remplacez  price:null  par le prix en dinars (ex : price:45)
+   Pour ajouter un produit : copiez une ligne et changez id, nom, image…
+   Les images sont dans le dossier  images/
+   ========================================================= */
+
+const CATEGORIES = [
+  { id:"orthopedie", name:"Orthopédie", icon:"bone", desc:"Colliers cervicaux, ceintures, attelles et orthèses pour soulager, maintenir et accompagner la récupération.",
+    subs:[ {id:"cervical",name:"Cervical"}, {id:"dos",name:"Dos & posture"}, {id:"main",name:"Main & poignet"}, {id:"pied",name:"Cheville & pied"} ] },
+  { id:"mobilite", name:"Aides à la mobilité", icon:"walk", desc:"Fauteuils roulants, déambulateurs et cannes pour se déplacer en toute sécurité.",
+    subs:[ {id:"fauteuils",name:"Fauteuils roulants"}, {id:"deambulateurs",name:"Déambulateurs"}, {id:"cannes",name:"Cannes"} ] },
+  { id:"toilette", name:"Hygiène & toilette", icon:"bath", desc:"Chaises percées, rehausseurs WC et aides pour la salle de bain.",
+    subs:[ {id:"chaises",name:"Chaises de toilette"}, {id:"rehausseurs",name:"Rehausseurs WC"} ] },
+  { id:"plaies", name:"Escarres & pansements", icon:"bandage", desc:"Pansements ConvaTec, matelas et coussins anti-escarres pour la prise en charge des plaies.",
+    subs:[ {id:"pansements",name:"Pansements"}, {id:"anti-escarres",name:"Anti-escarres"} ] },
+  { id:"chaussures", name:"Chaussures orthopédiques", icon:"shoe", desc:"Sabots et claquettes orthopédiques Sti, chaussures post-opératoires et sabots de bloc.",
+    subs:[ {id:"sabots",name:"Sabots"}, {id:"claquettes",name:"Claquettes & sandales"}, {id:"medicales",name:"Chaussures médicales"} ] },
+  { id:"confort", name:"Confort & sommeil", icon:"pillow", desc:"Oreillers et coussins à mémoire de forme pour un meilleur confort au quotidien.", subs:[] },
+  { id:"desinfection", name:"Désinfection & consommables", icon:"spray", desc:"Lingettes désinfectantes, produits de surface et draps d'examen.", subs:[] },
+  { id:"appareils", name:"Appareils médicaux", icon:"device", desc:"Nébuliseurs, masques et accessoires pour les soins à domicile.", subs:[] },
+];
+
+const PRODUCTS = [
+  /* ---------- Orthopédie ---------- */
+  { id:"collier-c1-c2", name:"Collier cervical mousse C1 / C2", cat:"orthopedie", sub:"cervical", imgs:["collier-c1-c2"], price:null, isNew:true,
+    desc:"Collier cervical souple en mousse recouverte de jersey. Maintien léger du cou en cas de torticolis, cervicalgies ou après un choc. Disponible en plusieurs hauteurs (C1, C2)." },
+  { id:"collier-c4", name:"Collier cervical rigide C4", cat:"orthopedie", sub:"cervical", imgs:["collier-c4"], price:null, isNew:true,
+    desc:"Collier cervical rigide avec appui mentonnier et occipital, pour une immobilisation renforcée du rachis cervical." },
+  { id:"ceinture-lombaire", name:"Ceinture lombaire 26 cm double serrage baleinée", cat:"orthopedie", sub:"dos", imgs:["ceinture-lombaire"], price:null, isNew:true,
+    desc:"Ceinture lombaire de 26 cm de hauteur, renforcée par des baleines, avec double serrage pour un maintien ajustable du bas du dos." },
+  { id:"ceinture-posture", name:"Ceinture de posture", cat:"orthopedie", sub:"dos", imgs:["ceinture-posture"], price:null, isNew:true,
+    desc:"Ceinture de maintien du dos qui ramène les épaules vers l'arrière et aide à corriger le dos voûté. Modèle homme et femme." },
+  { id:"correcteur-posture", name:"Correcteur de posture dorsal", cat:"orthopedie", sub:"dos", imgs:["correcteur-posture"], price:85,
+    desc:"Conçu pour améliorer votre posture et soulager les douleurs du dos et des épaules. Bretelles larges et réglables pour un confort optimal. Livraison gratuite." },
+  { id:"atelle-pouce", name:"Attelle de pouce", cat:"orthopedie", sub:"main", imgs:["atelle-pouce"], price:null, isNew:true,
+    desc:"Attelle d'immobilisation du pouce : entorse, tendinite de De Quervain, rhizarthrose." },
+  { id:"atelle-pouce-poignet", name:"Attelle de pouce et poignet", cat:"orthopedie", sub:"main", imgs:["atelle-pouce-poignet"], price:null, isNew:true,
+    desc:"Attelle combinée qui maintient à la fois le poignet et le pouce, avec baleines de renfort et fermetures auto-agrippantes." },
+  { id:"atelle-poignet", name:"Attelle de poignet", cat:"orthopedie", sub:"main", imgs:["atelle-poignet"], price:null, isNew:true,
+    desc:"Attelle de poignet avec baleine palmaire : canal carpien, entorse, maintien post-traumatique." },
+  { id:"bandage-poignet", name:"Bandage de poignet", cat:"orthopedie", sub:"main", imgs:["bandage-poignet"], price:null, isNew:true,
+    desc:"Strap de poignet en néoprène, réglable, pour un soutien souple pendant l'effort ou au quotidien." },
+  { id:"atelle-cheville", name:"Attelle de cheville bivalve", cat:"orthopedie", sub:"pied", imgs:["atelle-cheville"], price:null, isNew:true,
+    desc:"Attelle à deux coques latérales rembourrées pour stabiliser la cheville après une entorse." },
+  { id:"releveur-pied", name:"Releveur de pied anti-équin", cat:"orthopedie", sub:"pied", imgs:["releveur-pied"], price:null,
+    desc:"Orthèse releveur de pied qui maintient le pied à angle droit et facilite la marche en cas de pied tombant (steppage)." },
+  { id:"herbifeet-nuit", name:"Orthèse de nuit hallux valgus Herbi Feet", brand:"Herbi Feet", cat:"orthopedie", sub:"pied", imgs:["herbifeet-orthese-nuit","herbifeet-2"], price:null,
+    desc:"Orthèse de nuit correctrice d'hallux valgus (oignon). Elle aide à maintenir le premier os du pied en bonne position pendant le sommeil." },
+  { id:"barouk-podapro", name:"Chaussure de Barouk PodaPro", brand:"Donjoy", cat:"orthopedie", sub:"pied", imgs:["barouk-podapro"], price:null,
+    desc:"Chaussure post-opératoire de décharge de l'avant-pied. La semelle réduit la pression sur l'avant du pied en reportant le poids vers l'arrière." },
+
+  /* ---------- Mobilité ---------- */
+  { id:"fauteuil-gonflable", name:"Fauteuil roulant pliable roues gonflables", cat:"mobilite", sub:"fauteuils", imgs:["fauteuil-gonflable"], price:260,
+    desc:"Fauteuil roulant pliable avec roues arrière gonflables pour plus de confort sur tous les terrains. Livraison gratuite." },
+  { id:"fauteuil-standard", name:"Fauteuil roulant standard pliable", cat:"mobilite", sub:"fauteuils", imgs:["fauteuil-standard"], price:null,
+    desc:"Fauteuil roulant standard pliable, châssis acier, accoudoirs et repose-pieds." },
+  { id:"rollator-assise", name:"Déambulateur 4 roues avec freins et assise", cat:"mobilite", sub:"deambulateurs", imgs:["rollator-assise"], price:null,
+    desc:"Rollator 4 roues avec freins, siège pour se reposer et panier de rangement." },
+  { id:"rollator-bleu", name:"Déambulateur 4 roues avec freins", cat:"mobilite", sub:"deambulateurs", imgs:["rollator-bleu"], price:null,
+    desc:"Rollator 4 roues avec freins à main, assise et panier. Pliable pour le transport." },
+  { id:"deambulateur-fixe", name:"Déambulateur standard fixe ou 2 roues", cat:"mobilite", sub:"deambulateurs", imgs:["deambulateur-fixe"], price:null,
+    desc:"Déambulateur léger en aluminium, réglable en hauteur, disponible en version fixe ou avec deux roues." },
+  { id:"canne-tripode", name:"Canne tripode", brand:"Tynor", cat:"mobilite", sub:"cannes", imgs:["canne-tripode"], price:null,
+    desc:"Canne à trois pieds pour une meilleure stabilité, réglable en hauteur." },
+  { id:"canne-ventouse", name:"Canne de marche pliable avec lampe LED", cat:"mobilite", sub:"cannes", imgs:["canne-ventouse","canne-ventouse-2"], price:52,
+    desc:"Canne pliable avec lampe LED intégrée, embout ventouse pivotant et patins antidérapants. Tient debout toute seule." },
+
+  /* ---------- Toilette ---------- */
+  { id:"chaise-percee", name:"Chaise de toilette / douche pliable", cat:"toilette", sub:"chaises", imgs:["chaise-percee"], price:265,
+    desc:"Chaise percée pliante en acier chromé, hauteur réglable, seau amovible et accoudoirs. Utilisable aussi sous la douche. Livraison gratuite." },
+  { id:"chaise-toilette-fixe", name:"Chaise de toilette fixe", cat:"toilette", sub:"chaises", imgs:["chaise-toilette-fixe"], price:null,
+    desc:"Chaise de toilette fixe avec seau amovible et couvercle." },
+  { id:"chaise-toilette-roues", name:"Chaise de toilette avec roues", cat:"toilette", sub:"chaises", imgs:["chaise-toilette-roues"], price:null,
+    desc:"Chaise de toilette sur roulettes pour faciliter les déplacements de la personne aidée." },
+  { id:"rehausseur-toilette", name:"Rehausseur de toilette avec accoudoirs", cat:"toilette", sub:"rehausseurs", imgs:["rehausseur-toilette","rehausseur-2"], price:null,
+    desc:"S'adapte à la plupart des cuvettes standard. Accoudoirs amovibles, plastique ABS recyclable, facile à nettoyer.",
+    specs:[["Dimensions","33,9 × 50,8 × 40,6 cm"],["Hauteur","15,2 cm (sans accoudoirs)"],["Largeur entre accoudoirs","44 cm"],["Poids","2,8 kg"],["Charge maximale","180 kg"]] },
+  { id:"rehausse-clipper", name:"Rehausse WC Clipper", cat:"toilette", sub:"rehausseurs", imgs:["rehausse-clipper"], price:null,
+    desc:"Rehausseur de WC qui facilite l'assise et le relever, idéal pour les personnes âgées ou après une opération de la hanche ou du genou." },
+
+  /* ---------- Escarres & pansements ---------- */
+  { id:"duoderm-extra-thin", name:"DuoDerm Extra Thin 10 × 10 cm", brand:"ConvaTec", cat:"plaies", sub:"pansements", imgs:["duoderm-extra-thin"], price:null,
+    desc:"Pansement hydrocolloïde extra mince pour la protection et la prise en charge des plaies superficielles. Boîte de 10." },
+  { id:"duoderm-cgf", name:"DuoDerm CGF 20 × 20 cm", brand:"ConvaTec", cat:"plaies", sub:"pansements", imgs:["duoderm-cgf"], price:null,
+    desc:"Pansement à formule de gel contrôlé pour les plaies exsudatives. Boîte de 5." },
+  { id:"aquacel-foam", name:"Aquacel Foam adhésif", brand:"ConvaTec", cat:"plaies", sub:"pansements", imgs:["aquacel-foam"], price:null,
+    desc:"Pansement mousse adhésif avec technologie Hydrofiber pour les plaies exsudatives." },
+  { id:"aquacel-ag-foam", name:"Aquacel Ag Foam adhésif 17,5 × 17,5 cm", brand:"ConvaTec", cat:"plaies", sub:"pansements", imgs:["aquacel-ag-foam"], price:null,
+    desc:"Pansement mousse adhésif Hydrofiber à l'argent, pour les plaies à risque d'infection." },
+  { id:"aquacel-extra", name:"Aquacel Extra 10 × 10 cm", brand:"ConvaTec", cat:"plaies", sub:"pansements", imgs:["aquacel-extra"], price:null,
+    desc:"Pansement Hydrofiber renforcé, pour les plaies moyennement à fortement exsudatives." },
+  { id:"aquacel-ag-extra", name:"Aquacel Ag+ Extra 10 × 10 cm", brand:"ConvaTec", cat:"plaies", sub:"pansements", imgs:["aquacel-ag-extra"], price:null,
+    desc:"Pansement Hydrofiber à l'argent, renforcé, pour les plaies infectées ou à risque." },
+  { id:"pansement-hydrocolloide", name:"Pansement hydrocolloïde escarres 10 × 10 cm", brand:"adhe-els", cat:"plaies", sub:"pansements", imgs:["pansement-hydrocolloide"], price:null,
+    desc:"Pansement hydrocolloïde pour la prévention et le soin des escarres." },
+  { id:"matelas-gaufrier", name:"Matelas gaufrier anti-escarres (1 ou 3 blocs)", cat:"plaies", sub:"anti-escarres", imgs:["matelas-gaufrier"], price:null,
+    desc:"Matelas en mousse gaufrée qui répartit les points d'appui pour prévenir les escarres. Disponible en 1 bloc ou 3 blocs." },
+  { id:"matelas-air-verona", name:"Matelas à air alternating", brand:"Verona", cat:"plaies", sub:"anti-escarres", imgs:["matelas-air-verona"], price:null,
+    desc:"Matelas à air à pression alternée avec compresseur, préventif des escarres pour les patients alités." },
+  { id:"coussin-retournement", name:"Coussin de retournement et de positionnement", cat:"plaies", sub:"anti-escarres", imgs:["coussin-retournement","coussin-retournement-2"], price:null,
+    desc:"Facilite le travail des aidants pour tourner et positionner les patients qui restent au lit, et aide à prévenir les escarres." },
+
+  /* ---------- Chaussures ---------- */
+  { id:"sti-lu04", name:"Sabot orthopédique Sti LU04 — collection hiver", brand:"Sti", cat:"chaussures", sub:"sabots", price:null, isNew:true,
+    variants:[ {name:"Dorée",img:"sti-light-doree",col:"#CDB98A"}, {name:"Noir",img:"sti-light-noir",col:"#1E1E1E"}, {name:"Bleu nuit brillant",img:"sti-light-bleu",col:"#22304F"}, {name:"Bleu nuit",img:"sti-lu04-bleu-nuit-2",col:"#2B3A5C"}, {name:"Saumon pailleté",img:"sti-lu04-saumon",col:"#D9A49A"} ],
+    desc:"Sabot femme Sti Light : design moderne et caractéristiques orthopédiques pour un soutien optimal du pied tout au long de la journée. Semelle anatomique, bride réglable par scratch." },
+  { id:"sti-ev013", name:"Claquette orthopédique Sti EV013", brand:"Sti", cat:"chaussures", sub:"claquettes", price:null,
+    variants:[ {name:"Aubergine",img:"sti-ev013-aubergine",col:"#5A2338"}, {name:"Dorée",img:"sti-ev013-doree",col:"#C9AE7C"}, {name:"Bronze",img:"sti-ev013-bronze",col:"#7A5C40"} ],
+    desc:"Claquette femme Sti, collection printemps-été. Semelle orthopédique confortable et brides réglables." },
+  { id:"sti-ev014", name:"Sandale orthopédique Sti EV014", brand:"Sti", cat:"chaussures", sub:"claquettes", price:null,
+    variants:[ {name:"Bleu jeans",img:"sti-ev014-bleu-jeans",col:"#6B86A8"}, {name:"Taupe",img:"sti-ev014-taupe",col:"#A08A76"} ],
+    desc:"Sandale femme Sti à deux brides réglables, semelle anatomique." },
+  { id:"sti-fs011", name:"Claquette orthopédique Sti FS011 Bronze", brand:"Sti", cat:"chaussures", sub:"claquettes", imgs:["sti-fs011-bronze"], price:null,
+    desc:"Claquette femme Sti avec boucle décorative, semelle orthopédique." },
+  { id:"sti-ev02p", name:"Sabot orthopédique Sti EV02P Bleu nuit croco", brand:"Sti", cat:"chaussures", sub:"sabots", imgs:["sti-ev02p-bleu-croco"], price:null,
+    desc:"Sabot femme Sti, finition croco perforée, bride réglable." },
+  { id:"sabots-dian", name:"Sabots de bloc Dian EVA", brand:"Dian", cat:"chaussures", sub:"medicales", imgs:["sabots-dian-eva"], price:null,
+    desc:"Sabots professionnels en EVA pour bloc opératoire, hôpital et cabinet. Légers, lavables, plusieurs coloris." },
+
+  /* ---------- Confort ---------- */
+  { id:"coussin-coccyx", name:"Coussin coccyx Visco mémoire de forme", brand:"Orpedox", cat:"confort", imgs:["coussin-coccyx"], price:null,
+    desc:"Coussin en mousse à mémoire de forme qui soulage la zone du coccyx et améliore le confort d'assise. Idéal pour les chaises de bureau et la voiture." },
+  { id:"oreiller-orpedox", name:"Oreiller orthopédique Aurline Visco", brand:"Orpedox", cat:"confort", imgs:["oreiller-orpedox"], price:null,
+    desc:"Oreiller ergonomique à mémoire de forme qui soutient la nuque et les cervicales pendant le sommeil." },
+
+  /* ---------- Désinfection ---------- */
+  { id:"lingettes-bacterial", name:"Lingettes désinfectantes et nettoyantes", brand:"Bactérial", cat:"desinfection", imgs:["lingettes-bacterial"], price:null,
+    desc:"Lingettes pour la désinfection et le nettoyage des dispositifs médicaux non invasifs. Bactéricide, fongicide, virucide, levuricide." },
+  { id:"surfaclean", name:"SurfaClean concentré sols et surfaces (1 L / 5 L)", brand:"Bactérial", cat:"desinfection", imgs:["surfaclean"], price:null,
+    desc:"Détergent désinfectant concentré pour sols et surfaces. Bactéricide EN 13727 – EN 14561, fongicide EN 14562, virucide EN 14476." },
+  { id:"draps-examen", name:"Draps d'examen 50/50 (la paire)", cat:"desinfection", imgs:["draps-examen"], price:18,
+    desc:"Rouleaux de draps d'examen pour table de consultation. Prix pour une paire." },
+
+  /* ---------- Appareils ---------- */
+  { id:"nebuliseur", name:"Nébuliseur / aérosol Super-Eco", brand:"Effenne", cat:"appareils", imgs:["nebuliseur"], price:null,
+    desc:"Nébuliseur à compresseur fabriqué en Italie, pour enfants et adultes. Livré avec masques et embout buccal." },
+  { id:"masque-cpap", name:"Masque facial CPAP", cat:"appareils", imgs:["masque-cpap"], price:null,
+    desc:"Masque facial complet pour appareils de ventilation CPAP. Demandez-nous la taille et la compatibilité avec votre appareil." },
+  { id:"thermobag", name:"Sac isotherme pour insuline Thermobag", brand:"Thermobag", cat:"appareils", imgs:["thermobag"], price:null,
+    desc:"Trousse isotherme pour transporter l'insuline et les médicaments au frais. Plusieurs tailles disponibles." },
+];
