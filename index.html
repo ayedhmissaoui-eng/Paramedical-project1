@@ -104,6 +104,8 @@ svg.i{width:20px;height:20px;flex:none}
 .badge{position:absolute;top:10px;left:10px;font-size:11px;font-weight:600;color:#fff;padding:3px 9px;border-radius:4px;z-index:2}
 .badge.new{background:var(--blue)}
 .badge.deal{background:var(--orange);top:36px}
+.badge.out{background:var(--orange)}
+.stock.out{color:#C26A12}.stock.out:before{background:var(--orange)}
 .acts{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateX(8px);transition:.25s;z-index:2}
 .card:hover .acts{opacity:1;transform:none}
 .acts button{width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center}
@@ -511,7 +513,14 @@ const PER_PAGE = 12;
 const $ = s => document.querySelector(s);
 const wa = msg => `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
 const money = n => n.toFixed(3).replace('.', ',') + ' TND';
-const img = n => `images/${n}.jpg`;
+const img = n => {
+  n = String(n||'').trim();
+  if (!n) return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#E8F5EE"/><path d="M200 150v100M150 200h100" stroke="#2A9D5C" stroke-width="18" stroke-linecap="round"/></svg>');
+  const drive = n.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  if (drive) return `https://lh3.googleusercontent.com/d/${drive[1]}=w900`;   // photo partagée depuis Google Drive
+  if (/^https?:\/\//.test(n)) return n;                                       // lien direct vers une image
+  return /\.\w{3,4}$/.test(n) ? `images/${n}` : `images/${n}.jpg`;           // fichier du dossier images/
+};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const catOf = id => CATEGORIES.find(c => c.id === id);
@@ -562,7 +571,7 @@ function card(p){
   const fav = favs.includes(p.id);
   const first = imgsOf(p)[0];
   return `<article class="card">
-    ${p.isNew ? '<span class="badge new">Nouveau</span>' : ''}
+    ${p.out ? '<span class="badge out">Rupture de stock</span>' : p.isNew ? '<span class="badge new">Nouveau</span>' : ''}
     <div class="acts">
       <button data-fav="${p.id}" class="${fav?'fav-on':''}" aria-label="Ajouter aux favoris">${fav?I.heartF:I.heart}</button>
       <button data-go="#/p/${p.id}" aria-label="Voir le produit">${I.eye}</button>
@@ -574,7 +583,7 @@ function card(p){
       <p class="desc">${esc(p.desc)}</p>
       ${p.price ? `<div class="price">${money(p.price)}</div>` : `<div class="price ask">Prix sur demande</div>`}
       ${p.variants ? `<div class="dots">${p.variants.map(v=>`<i title="${esc(v.name)}" style="background:${v.col}"></i>`).join('')}</div>` : ''}
-      <div class="add"><button class="btn btn-g btn-sm" data-add="${p.id}">${I.cart} Ajouter<span class="lg">&nbsp;au panier</span></button></div>
+      <div class="add">${p.out ? `<button class="btn btn-o btn-sm" disabled style="opacity:.6;cursor:not-allowed">Indisponible</button>` : `<button class="btn btn-g btn-sm" data-add="${p.id}">${I.cart} Ajouter<span class="lg">au panier</span></button>`}</div>
     </div>
   </article>`;
 }
@@ -679,7 +688,7 @@ function home(){
 
     <section class="sec">
       <div class="sec-h"><h2>Nos catégories</h2><a href="#/c/tous">Tout voir ›</a></div>
-      <div class="cats">${CATEGORIES.map(c=>{const p=PRODUCTS.find(x=>x.cat===c.id);return `<a class="cat" href="#/c/${c.id}"><img src="${img(imgsOf(p)[0])}" alt="" loading="lazy"><span><b>${c.name}</b><small>${PRODUCTS.filter(x=>x.cat===c.id).length} produits</small></span></a>`}).join('')}</div>
+      <div class="cats">${CATEGORIES.map(c=>{const p=PRODUCTS.find(x=>x.cat===c.id);return `<a class="cat" href="#/c/${c.id}"><img src="${img(p?imgsOf(p)[0]:'')}" alt="" loading="lazy"><span><b>${c.name}</b><small>${PRODUCTS.filter(x=>x.cat===c.id).length} produits</small></span></a>`}).join('')}</div>
     </section>
 
     <section class="sec">
@@ -724,12 +733,12 @@ function productPage(p){
         <div class="brand">${esc(p.brand || cat.name)}</div>
         <h1>${esc(p.name)}</h1>
         ${p.price ? `<div class="price">${money(p.price)}</div>` : `<div class="price ask">Prix sur demande — contactez-nous</div>`}
-        <div class="stock">Disponible en boutique</div>
+        ${p.out ? `<div class="stock out">Rupture de stock — contactez-nous pour la date de retour</div>` : `<div class="stock">Disponible en boutique</div>`}
         <p class="lead">${esc(p.desc)}</p>
         ${p.variants ? `<div class="vars"><b>Coloris : ${esc(vname)}</b><div class="sw">${p.variants.map((v,i)=>`<button data-var="${i}" class="${i===ppState.v?'on':''}"><i style="background:${v.col}"></i>${esc(v.name)}</button>`).join('')}</div></div>` : ''}
         <div class="buy">
           <div class="qty"><button data-qty="-1" aria-label="Moins">−</button><input id="qtyIn" value="${ppState.q}" inputmode="numeric" aria-label="Quantité"><button data-qty="1" aria-label="Plus">+</button></div>
-          <button class="btn btn-g" data-add="${p.id}" data-var-i="${ppState.v}">${I.cart} Ajouter au panier</button>
+          ${p.out ? `<button class="btn btn-o" disabled style="opacity:.6;cursor:not-allowed">Indisponible</button>` : `<button class="btn btn-g" data-add="${p.id}" data-var-i="${ppState.v}">${I.cart} Ajouter au panier</button>`}
           <button class="btn btn-o" data-fav="${p.id}" aria-label="Favoris">${favs.includes(p.id)?I.heartF:I.heart}</button>
         </div>
         <div class="buy">
@@ -1120,8 +1129,53 @@ $('#searchCat').innerHTML += CATEGORIES.map(c=>`<option value="${c.id}">${c.name
 $('#footCats').innerHTML = CATEGORIES.map(c=>`<li><a href="#/c/${c.id}">${c.name}</a></li>`).join('');
 $('#yr').textContent = new Date().getFullYear();
 bindWa(document);
+/* ---------- Catalogue depuis Google Sheets (onglet « Produits ») ---------- */
+const slug = s => norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const yes = s => ['oui','yes','x','1','vrai','true'].includes(norm(String(s||'')).trim());
+const no  = s => ['non','no','0','faux','false','rupture'].includes(norm(String(s||'')).trim());
+const findCat = v => { const k = norm(String(v||'')).trim(); return CATEGORIES.find(c => c.id===k || norm(c.name)===k || slug(c.name)===slug(k)); };
+function rowToProduct(r){
+  const name = (r.nom||'').trim(); if (!name) return null;
+  const cat = findCat(r.categorie); if (!cat) { console.warn('Catégorie inconnue :', r.categorie, '→', name); return null; }
+  const subK = slug(r.sous_categorie||'');
+  const sub = subK ? (cat.subs.find(s => s.id===subK || slug(s.name)===subK)||{}).id : undefined;
+  const price = parseFloat(String(r.prix||'').replace(/\s/g,'').replace(',','.'));
+  const list = s => String(s||'').split(/[;\n]/).map(x=>x.trim()).filter(Boolean);
+  const p = { id: (r.id||'').trim() || slug(name), name, brand:(r.marque||'').trim() || undefined, cat:cat.id, sub,
+    price: price>0 ? price : null, desc:(r.description||'').trim(), isNew: yes(r.nouveau), out: no(r.disponible) };
+  const vars = list(r.coloris).map(v => { const [n, im, col] = v.split('|').map(x=>(x||'').trim()); return n && im ? {name:n, img:im, col: col || '#B9C2C8'} : null; }).filter(Boolean);
+  if (vars.length) p.variants = vars; else p.imgs = list(r.photos).length ? list(r.photos) : [''];
+  const specs = list(r.caracteristiques).map(s => { const i = s.indexOf(':'); return i>0 ? [s.slice(0,i).trim(), s.slice(i+1).trim()] : null; }).filter(Boolean);
+  if (specs.length) p.specs = specs;
+  return p;
+}
+function applyProducts(rows){
+  const list = (rows||[]).map(rowToProduct).filter(Boolean);
+  if (list.length < 1) return false;
+  const seen = new Set(); list.forEach(p => { while (seen.has(p.id)) p.id += '-2'; seen.add(p.id); });
+  PRODUCTS.length = 0; PRODUCTS.push(...list);
+  cart = cart.filter(c => { const p = prodOf(c.id); return p && (c.v===null || (p.variants && p.variants[c.v])); });
+  store.set('cart', cart);
+  return true;
+}
+async function loadSheetProducts(){
+  if (!ORDER_URL) return;
+  const cached = store.get('prodCache', null);
+  if (cached && applyProducts(cached)) refreshView();
+  try {
+    const r = await fetch(ORDER_URL + (ORDER_URL.includes('?')?'&':'?') + 'action=products', {cache:'no-store'});
+    const j = await r.json();
+    if (j.ok && j.products && j.products.length && applyProducts(j.products)) { store.set('prodCache', j.products); refreshView(); }
+  } catch(e) { /* pas de connexion : on garde le catalogue intégré ou le dernier connu */ }
+}
+function refreshView(){
+  drawCart();
+  if (!/^#\/(commande|merci)/.test(location.hash)) render();
+}
+
 drawCart();
 render();
+loadSheetProducts();
 </script>
 </body>
 </html>

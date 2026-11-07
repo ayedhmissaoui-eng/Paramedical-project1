@@ -18,7 +18,7 @@ Durée : environ 5 minutes. Utilisez le compte Google (Gmail) **de la boutique**
 1. Dans le tableau : menu **Extensions → Apps Script**.
 2. Effacez tout le texte qui s'y trouve.
 3. Ouvrez le fichier `google-apps-script/Code.gs` (dans ce dossier), copiez **tout** son contenu et collez-le.
-4. En haut du script, vérifiez la ligne `BOUTIQUE_EMAIL` : mettez l'e-mail qui doit recevoir les commandes.
+4. Ligne `BOUTIQUE_EMAIL_REGLAGE` : laissez `''` pour recevoir les commandes sur le Gmail qui possède le tableau, ou mettez une autre adresse entre les apostrophes.
 5. Cliquez sur l'icône **Enregistrer** (disquette).
 
 ## Étape 3 — Publier le script
@@ -47,6 +47,50 @@ Durée : environ 5 minutes. Utilisez le compte Google (Gmail) **de la boutique**
 1. Passez une commande test sur le site.
 2. Vérifiez : une ligne apparaît dans l'onglet **Commandes** du tableau, et un e-mail arrive.
 3. Supprimez la ligne de test.
+
+---
+
+---
+
+# Gérer les produits depuis Google Sheets
+
+Le site lit l'onglet **Produits** du même tableau. Une modification (prix, rupture, nouveau produit…)
+apparaît sur le site à la prochaine ouverture de page — en général tout de suite, au maximum 1 minute.
+
+## Installer l'onglet Produits (une seule fois)
+1. Dans le tableau : **Fichier → Importer → Importer** → onglet **Importer** → choisissez le fichier
+   `google-apps-script/produits.csv` (il contient les 49 produits actuels).
+2. Lieu d'importation : **Insérer une ou plusieurs nouvelles feuilles** → **Importer les données**.
+3. Renommez le nouvel onglet exactement : `Produits` (clic droit sur l'onglet → Renommer).
+
+## Les colonnes
+| Colonne | Que mettre |
+|---|---|
+| ID | Laisser tel quel (identifiant technique). Pour un nouveau produit, vous pouvez laisser vide. |
+| Nom | Nom du produit |
+| Marque | Facultatif (ConvaTec, Sti…) |
+| Catégorie | Une de : Orthopédie, Aides à la mobilité, Hygiène & toilette, Escarres & pansements, Chaussures orthopédiques, Confort & sommeil, Désinfection & consommables, Appareils médicaux |
+| Sous-catégorie | Facultatif (Cervical, Dos & posture, Fauteuils roulants…) |
+| Prix | En dinars, ex : `35` ou `35,500`. Vide = « Prix sur demande » |
+| Disponible | `Oui` ou `Non` (Non = « Rupture de stock », impossible d'ajouter au panier) |
+| Nouveau | `Oui` pour afficher le badge « Nouveau » et le mettre en page d'accueil |
+| Description | Texte affiché sur la fiche produit |
+| Photos | Nom de la photo du dossier `images/` (ex : `collier-c4`) **ou** lien de partage Google Drive. Plusieurs photos : séparez par `;` |
+| Coloris | Pour les chaussures : `Nom \| photo \| couleur`, séparés par `;` — ex : `Noir \| sti-light-noir \| #1E1E1E; Dorée \| sti-light-doree \| #CDB98A` |
+| Caractéristiques | Facultatif : `Poids: 2,8 kg; Charge max: 180 kg` |
+
+**Ajouter un produit** : nouvelle ligne → Nom, Catégorie, Prix, Description, Photo.
+**Supprimer un produit** : supprimez la ligne.
+
+## Ajouter une photo depuis le téléphone (Google Drive)
+1. Mettez la photo dans Google Drive.
+2. Appui long → **Partager** → Accès : **Tous les utilisateurs disposant du lien** → **Copier le lien**.
+3. Collez le lien dans la colonne **Photos**.
+
+## Si vous aviez déjà installé le script avant cette version
+Recopiez le nouveau `Code.gs` dans Apps Script, enregistrez, puis :
+**Déployer → Gérer les déploiements → ✏️ (modifier) → Version : Nouvelle version → Déployer**.
+L'adresse `/exec` reste la même. Google peut redemander l'autorisation (accepter).
 
 ---
 

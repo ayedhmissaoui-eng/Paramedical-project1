@@ -11,7 +11,9 @@
  *  ➜ Voir le guide : INSTALLATION-COMMANDES.md
  * ============================================================
  */
-const BOUTIQUE_EMAIL = 'lamedicaledetunisie@topnet.tn'; // e-mail qui reçoit les nouvelles commandes
+// E-mail qui reçoit les nouvelles commandes.
+// Laissez vide ('') pour utiliser automatiquement le Gmail qui possède ce tableau.
+const BOUTIQUE_EMAIL_REGLAGE = '';
 const BOUTIQUE_NOM   = 'La Médicale de Tunisie';
 const BOUTIQUE_TEL   = '92 689 974';
 
@@ -63,10 +65,38 @@ function doPost(e) {
   }
 }
 
-// Permet de tester l'adresse du script dans un navigateur
-function doGet() { return json_({ ok: true, message: 'Réception des commandes : OK' }); }
+/**
+ * Lecture du catalogue : le site appelle  .../exec?action=products
+ * et reçoit le contenu de l'onglet « Produits » (une ligne = un produit).
+ * Mis en cache 60 secondes : une modification du tableau apparaît sur le site en 1 minute maximum.
+ */
+function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'products') {
+    const cache = CacheService.getScriptCache();
+    const hit = cache.get('produits');
+    if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+    const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ONGLET_PRODUITS);
+    if (!sh) return json_({ ok: false, error: 'Onglet « ' + ONGLET_PRODUITS + ' » introuvable' });
+    const v = sh.getDataRange().getDisplayValues();
+    const tete = (v.shift() || []).map(cle_);
+    const products = v.filter(r => r.some(c => String(c).trim()))
+      .map(r => { const o = {}; tete.forEach((h, i) => { if (h) o[h] = String(r[i]).trim(); }); return o; });
+    const out = JSON.stringify({ ok: true, updated: new Date().toISOString(), products });
+    try { cache.put('produits', out, 60); } catch (err) {}
+    return ContentService.createTextOutput(out).setMimeType(ContentService.MimeType.JSON);
+  }
+  return json_({ ok: true, message: 'Réception des commandes : OK' });
+}
+
+// Dès qu'on modifie l'onglet Produits, on vide le cache : le site voit le changement tout de suite.
+function onEdit(e) {
+  try { if (e.range.getSheet().getName() === ONGLET_PRODUITS) CacheService.getScriptCache().remove('produits'); } catch (err) {}
+}
 
 /* ---------- outils ---------- */
+const ONGLET_PRODUITS = 'Produits';
+const BOUTIQUE_EMAIL = BOUTIQUE_EMAIL_REGLAGE || Session.getEffectiveUser().getEmail();
+function cle_(h) { return String(h).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); }
 function feuille_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(ONGLET);
