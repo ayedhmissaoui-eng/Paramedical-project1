@@ -38,25 +38,26 @@ function doPost(e) {
     ]);
     sh.getRange(sh.getLastRow(), 1, 1, COLONNES.length).setVerticalAlignment('top').setWrap(true);
 
-    // E-mail à la boutique
-    MailApp.sendEmail({
-      to: BOUTIQUE_EMAIL,
-      subject: `🛒 Nouvelle commande ${o.ref} — ${o.prenom || ''} ${o.nom || ''} (${dt_(o.total)})`,
-      htmlBody: mailBoutique_(o),
-      name: 'Site ' + BOUTIQUE_NOM,
-      replyTo: o.email || BOUTIQUE_EMAIL
-    });
+    // E-mails : une erreur d'e-mail n'empêche jamais l'enregistrement de la commande
+    const boutique = boutiqueEmail_();
+    try {
+      if (boutique) MailApp.sendEmail({
+        to: boutique,
+        subject: `🛒 Nouvelle commande ${o.ref} — ${o.prenom || ''} ${o.nom || ''} (${dt_(o.total)})`,
+        htmlBody: mailBoutique_(o),
+        name: 'Site ' + BOUTIQUE_NOM,
+        replyTo: o.email || boutique
+      });
+    } catch (err) { console.error('E-mail boutique : ' + err); }
 
-    // E-mail de confirmation au client
-    if (o.email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) {
-      MailApp.sendEmail({
+    try {
+      if (o.email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o.email)) MailApp.sendEmail(Object.assign({
         to: o.email,
         subject: `Confirmation de votre commande ${o.ref} — ${BOUTIQUE_NOM}`,
         htmlBody: mailClient_(o),
-        name: BOUTIQUE_NOM,
-        replyTo: BOUTIQUE_EMAIL
-      });
-    }
+        name: BOUTIQUE_NOM
+      }, boutique ? { replyTo: boutique } : {}));
+    } catch (err) { console.error('E-mail client : ' + err); }
     return json_({ ok: true, ref: o.ref });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -95,7 +96,13 @@ function onEdit(e) {
 
 /* ---------- outils ---------- */
 const ONGLET_PRODUITS = 'Produits';
-const BOUTIQUE_EMAIL = BOUTIQUE_EMAIL_REGLAGE || Session.getEffectiveUser().getEmail();
+// E-mail de la boutique : celui du réglage, sinon le propriétaire du tableau (calculé seulement à l'envoi d'une commande).
+function boutiqueEmail_() {
+  if (BOUTIQUE_EMAIL_REGLAGE) return BOUTIQUE_EMAIL_REGLAGE;
+  try { return SpreadsheetApp.getActiveSpreadsheet().getOwner().getEmail(); } catch (e) {}
+  try { return Session.getEffectiveUser().getEmail(); } catch (e) {}
+  return '';
+}
 function cle_(h) { return String(h).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''); }
 function feuille_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
