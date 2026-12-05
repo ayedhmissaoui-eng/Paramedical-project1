@@ -1,11 +1,14 @@
 # La Médicale de Tunisie — boutique en ligne
 
-Site statique (HTML/CSS/JS) : catalogue de produits médicaux, paramédicaux et orthopédiques,
-panier, commande en 4 étapes, enregistrement des commandes dans Google Sheets.
+Boutique de matériel médical, paramédical et orthopédique, avec admin (commandes, produits, stock, promos, catégories, paramètres).
+Hébergée sur Vercel : site statique + API Node, base Postgres Neon, photos sur Vercel Blob, e-mails par Gmail.
 
-- `index.html` — le site
-- `admin.html` — page admin des promotions (mot de passe, voir `INSTALLATION-COMMANDES.md`)
-- `products.js` — catalogue (prix : remplacer `price:null` par le prix en dinars)
-- `config.js` — adresse du script Google qui reçoit les commandes
-- `google-apps-script/Code.gs` — script à coller dans Google Sheets (voir `INSTALLATION-COMMANDES.md`)
-- `images/` — photos des produits
+- `index.html` — la boutique
+- `admin.html` — l'admin (`/admin`)
+- `api/` — l'API : `catalog` (catalogue public), `order` (commandes), `admin` (toutes les actions de l'admin)
+- `lib/` — base de données, connexion admin, e-mails, catalogue de départ (`seed.js`)
+- `products.js` — catalogue de secours, affiché si l'API ne répond pas
+- `images/` — photos des produits d'origine
+- `test/` — tests de l'API et serveur local
+
+Installation : voir **INSTALLATION-VERCEL.md**.

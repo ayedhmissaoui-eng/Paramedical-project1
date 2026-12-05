@@ -1,0 +1,16 @@
+{
+  "name": "la-medicale-de-tunisie",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/api.test.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "@vercel/blob": "^1.0.0",
+    "nodemailer": "^7.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0"
+  }
+}

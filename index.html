@@ -25,6 +25,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1280px;margin:0 auto;padding:0 16px}
 svg.i{width:20px;height:20px;flex:none}
+.emo{width:20px;flex:none;text-align:center;font-size:17px;line-height:1}
+.lowst{color:#C2410C;font-size:12.5px;font-weight:500;margin-bottom:4px}
+.logo-img{height:56px;width:auto;max-width:220px;object-fit:contain}
 
 /* ---------- Header ---------- */
 .promo{background:var(--green-d);color:#fff;text-align:center;font-size:13px;font-weight:500;padding:8px 12px}
@@ -444,7 +447,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.08);padding:16px;text-align:c
 </head>
 <body>
 
-<div class="promo">🚚 <b>Livraison gratuite</b> partout en Tunisie · Paiement à la livraison · Commandes : <b>92 689 974</b></div>
+<div class="promo" id="topbar">🚚 <b>Livraison gratuite</b> partout en Tunisie · Paiement à la livraison · Commandes : <b>92 689 974</b></div>
 
 <header class="hdr"><div class="wrap">
   <button class="hbtn burger" id="burger" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -458,7 +461,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.08);padding:16px;text-align:c
     <button aria-label="Rechercher"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
   </form>
   <div class="hicons">
-    <a class="hbtn" href="tel:+21692689974"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="lbl"><small>Appelez-nous</small><b>92 689 974</b></span></a>
+    <a class="hbtn" href="tel:+21692689974" data-s-tel><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="lbl"><small>Appelez-nous</small><b data-s="phone">92 689 974</b></span></a>
     <a class="hbtn" href="#/favoris" aria-label="Favoris"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="cnt" id="favCount">0</span></a>
     <button class="hbtn" id="cartBtn" aria-label="Panier"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cnt" id="cartCount">0</span><span class="lbl"><small>Mon panier</small><b id="cartTotalHdr">0,000 TND</b></span></button>
   </div>
@@ -477,7 +480,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.08);padding:16px;text-align:c
     <a href="#/marques" data-l="brands">Nos marques</a>
     <a href="#/contact" data-l="contact">Contact</a>
   </div>
-  <a class="navphone" href="tel:+21692689974"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Colisée Soula, Manar 2 — Tunis</a>
+  <a class="navphone" href="tel:+21692689974" data-s-tel><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-s="address">Colisée Soula, Manar 2 — Tunis</span></a>
 </div></nav>
 
 <main id="app"></main>
@@ -485,7 +488,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.08);padding:16px;text-align:c
 <section class="news"><div class="wrap">
   <div><h3>Besoin d'un conseil avant d'acheter ?</h3><p>Taille, modèle, compatibilité… notre équipe vous répond par téléphone ou WhatsApp.</p></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap">
-    <a class="btn btn-o" style="color:var(--ink)" href="tel:+21692689974">Appeler le 92 689 974</a>
+    <a class="btn btn-o" style="color:var(--ink)" href="tel:+21692689974" data-s-tel>Appeler le <span data-s="phone">92 689 974</span></a>
     <a class="btn btn-wa" data-wa="Bonjour, j'ai besoin d'un conseil.">WhatsApp</a>
   </div>
 </div></section>
@@ -494,7 +497,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.08);padding:16px;text-align:c
   <div class="wrap cols">
     <div>
       <h4>La Médicale de Tunisie</h4>
-      <p>Vente de produits et de matériel médical, paramédical, médico-dentaire et orthopédique. Livraison gratuite partout en Tunisie.</p>
+      <p>Vente de produits et de matériel médical, paramédical, médico-dentaire et orthopédique. <span data-s="shipinfo">Livraison gratuite partout en Tunisie.</span></p>
     </div>
     <div><h4>Catégories</h4><ul id="footCats"></ul></div>
     <div><h4>Informations</h4><ul>
@@ -502,12 +505,13 @@ footer .bot{border-top:1px solid rgba(255,255,255,.08);padding:16px;text-align:c
       <li><a href="#/nouveautes">Nouveautés</a></li>
       <li><a href="#/marques">Nos marques</a></li>
       <li><a href="#/contact">Livraison & commande</a></li>
-      <li><a href="https://www.facebook.com/p/La-m%C3%A9dicale-de-Tunisie-100063654123257/" target="_blank" rel="noopener">Page Facebook</a></li>
+      <li><a href="https://www.facebook.com/p/La-m%C3%A9dicale-de-Tunisie-100063654123257/" target="_blank" rel="noopener" data-s-fb>Page Facebook</a></li>
     </ul></div>
     <div class="ct"><h4>Contact</h4>
-      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Colisée Soula, local 137<br>Manar 2 — Tunis</span></div>
-      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+21692689974">92 689 974</a></div>
-      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><a href="mailto:lamedicaledetunisie@topnet.tn">lamedicaledetunisie@topnet.tn</a></div>
+      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-s="address">Colisée Soula, local 137<br>Manar 2 — Tunis</span></div>
+      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+21692689974" data-s-tel data-s="phone">92 689 974</a></div>
+      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><a href="mailto:lamedicaledetunisie@topnet.tn" data-s-mail data-s="email">lamedicaledetunisie@topnet.tn</a></div>
+      <div data-s-hours-row><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-s="hours"></span></div>
     </div>
   </div>
   <div class="bot">© <span id="yr"></span> La Médicale de Tunisie — Les informations du site ne remplacent pas l'avis d'un professionnel de santé.</div>
@@ -531,10 +535,18 @@ footer .bot{border-top:1px solid rgba(255,255,255,.08);padding:16px;text-align:c
 <script src="config.js"></script>
 <script src="products.js"></script>
 <script>
-const PHONE = "21692689974";
+/* Réglages de la boutique (modifiables dans l'admin → Paramètres) */
+let SHOP = { name:'La Médicale de Tunisie', slogan:'Matériel médical, paramédical & orthopédique', phone:'92 689 974', whatsapp:'92689974',
+  email:'lamedicaledetunisie@topnet.tn', address:'Colisée Soula, local 137, Manar 2 — Tunis',
+  facebook:'https://www.facebook.com/p/La-m%C3%A9dicale-de-Tunisie-100063654123257/', hours:'', ship_fee:0, free_from:0, logo:'' };
+const intl = n => { n = String(n||'').replace(/\D/g,''); return n.length===8 ? '216'+n : n; };
+const telHref = () => 'tel:+' + intl(SHOP.phone);
+const shipCost = sub => { const f = +SHOP.ship_fee||0, fr = +SHOP.free_from||0; return !f || (fr>0 && sub>=fr) ? 0 : f; };
+const shipShort = () => !(+SHOP.ship_fee) ? 'Livraison gratuite' : +SHOP.free_from ? `Livraison gratuite dès ${money(+SHOP.free_from)}` : `Livraison ${money(+SHOP.ship_fee)}`;
+const shipInfo = () => !(+SHOP.ship_fee) ? 'Livraison gratuite partout en Tunisie.' : `Livraison partout en Tunisie : ${money(+SHOP.ship_fee)}${+SHOP.free_from?`, gratuite dès ${money(+SHOP.free_from)} d'achat`:''}.`;
 const PER_PAGE = 12;
 const $ = s => document.querySelector(s);
-const wa = msg => `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
+const wa = msg => `https://wa.me/${intl(SHOP.whatsapp||SHOP.phone)}?text=${encodeURIComponent(msg)}`;
 const money = n => n.toFixed(3).replace('.', ',') + ' TND';
 const img = n => {
   n = String(n||'').trim();
@@ -560,7 +572,7 @@ const ICONS = {
   spray:'<path d="M9 6h6v3H9zM8 9h8l1 3v9H7v-9zM12 3v3M16 4h3M16 2l2-1M16 6l2 1"/>',
   device:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5h8v2M8 13h4M15 12v2"/>',
 };
-const ico = (k, cls='i') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]||''}</svg>`;
+const ico = (k, cls='i') => ICONS[k] ? `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>` : `<span class="emo">${esc(k||'📦')}</span>`;
 const I = {
   heart:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
   heartF:'<svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
@@ -594,6 +606,7 @@ const priceHtml = p => !p.price ? `<div class="price ask">Prix sur demande</div>
   : p.promo ? `<div class="price sale">${money(p.price)}<span class="old">${money(p.oldPrice)}</span></div>`
   : `<div class="price">${money(p.price)}</div>`;
 const promos = () => PRODUCTS.filter(p => p.promo && !p.out);
+const lowHtml = p => !p.out && p.stock>0 && p.stock<=(p.low??5) ? `<div class="lowst">⚡ Plus que ${p.stock} en stock</div>` : '';
 function card(p){
   const fav = favs.includes(p.id);
   const first = imgsOf(p)[0];
@@ -608,7 +621,7 @@ function card(p){
       <div class="brand">${esc(p.brand || catOf(p.cat).name)}</div>
       <h3><a href="#/p/${p.id}">${esc(p.name)}</a></h3>
       <p class="desc">${esc(p.desc)}</p>
-      ${priceHtml(p)}
+      ${lowHtml(p)}${priceHtml(p)}
       ${p.variants ? `<div class="dots">${p.variants.map(v=>`<i title="${esc(v.name)}" style="background:${v.col}"></i>`).join('')}</div>` : ''}
       <div class="add">${p.out ? `<button class="btn btn-o btn-sm" disabled style="opacity:.6;cursor:not-allowed">Indisponible</button>` : `<button class="btn btn-g btn-sm" data-add="${p.id}">${I.cart} Ajouter<span class="lg">au panier</span></button>`}</div>
     </div>
@@ -692,7 +705,8 @@ const SLIDES = [
 let slideTimer;
 function home(){
   const newest = PRODUCTS.filter(p=>p.isNew).slice(0,8);
-  const priced = PRODUCTS.filter(p=>p.price);
+  const featured = PRODUCTS.filter(p=>p.featured);
+  const priced = featured.length ? featured : PRODUCTS.filter(p=>p.price);
   const brands = [...new Set(PRODUCTS.map(p=>p.brand).filter(Boolean))];
   return `<div class="wrap">
     <div class="hero">
@@ -707,10 +721,10 @@ function home(){
     </div>
 
     <div class="services">
-      <div><i>${I.truck}</i><span><b>Livraison gratuite</b><small>Partout en Tunisie</small></span></div>
+      <div><i>${I.truck}</i><span><b>${esc(shipShort())}</b><small>Partout en Tunisie</small></span></div>
       <div><i>${I.cash}</i><span><b>Paiement à la livraison</b><small>Vous payez à la réception</small></span></div>
       <div><i>${I.chat}</i><span><b>Conseil personnalisé</b><small>Par téléphone ou WhatsApp</small></span></div>
-      <div><i>${I.store}</i><span><b>Boutique à Tunis</b><small>Colisée Soula, Manar 2</small></span></div>
+      <div><i>${I.store}</i><span><b>Notre boutique</b><small>${esc(SHOP.address)}</small></span></div>
     </div>
 
     ${promos().length ? `<section class="psec">
@@ -734,8 +748,8 @@ function home(){
     </div>
 
     <section class="sec">
-      <div class="sec-h"><h2>Prix affichés</h2><a href="#/c/tous">Tous les produits ›</a></div>
-      <div class="grid" style="--cols:4">${priced.slice(0,4).map(card).join('')}</div>
+      <div class="sec-h"><h2>${featured.length?'Notre sélection':'Prix affichés'}</h2><a href="#/c/tous">Tous les produits ›</a></div>
+      <div class="grid" style="--cols:4">${priced.slice(0,8).map(card).join('')}</div>
     </section>
 
     <section class="sec">
@@ -768,7 +782,7 @@ function productPage(p){
           : p.promo ? `<div class="price sale">${money(p.price)}<span class="old">${money(p.oldPrice)}</span><span class="pct">${p.promo.badge}</span></div>
             <div class="pend">🔥 ${esc(p.promo.label)}${p.promo.end ? ` — offre valable jusqu'au ${p.promo.end.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}` : ''}</div>`
           : `<div class="price">${money(p.price)}</div>`}
-        ${p.out ? `<div class="stock out">Rupture de stock — contactez-nous pour la date de retour</div>` : `<div class="stock">Disponible en boutique</div>`}
+        ${p.out ? `<div class="stock out">Rupture de stock — contactez-nous pour la date de retour</div>` : p.stock>0 && p.stock<=(p.low??5) ? `<div class="stock out">Plus que ${p.stock} en stock</div>` : `<div class="stock">En stock</div>`}
         <p class="lead">${esc(p.desc)}</p>
         ${p.variants ? `<div class="vars"><b>Coloris : ${esc(vname)}</b><div class="sw">${p.variants.map((v,i)=>`<button data-var="${i}" class="${i===ppState.v?'on':''}"><i style="background:${v.col}"></i>${esc(v.name)}</button>`).join('')}</div></div>` : ''}
         <div class="buy">
@@ -778,11 +792,11 @@ function productPage(p){
         </div>
         <div class="buy">
           <a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(waMsg)}">${I.wa} Commander sur WhatsApp</a>
-          <a class="btn btn-b" href="tel:+21692689974">Appeler le 92 689 974</a>
+          <a class="btn btn-b" href="${telHref()}">Appeler le ${esc(SHOP.phone)}</a>
         </div>
         ${p.specs ? `<table class="specs">${p.specs.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>` : ''}
         <div class="safe">
-          <div>${I.truck}<span><b>Livraison gratuite</b> partout en Tunisie</span></div>
+          <div>${I.truck}<span>${esc(shipInfo())}</span></div>
           <div>${I.cash}<span><b>Paiement à la livraison</b>, en espèces</span></div>
           <div>${I.shield}<span>Conseil sur la taille et le modèle avant l'achat</span></div>
         </div>
@@ -803,17 +817,17 @@ function contactPage(){
   return `<div class="wrap"><div class="crumb"><a href="#/">Accueil</a><span>›</span>Contact</div>
     <div class="pp" style="grid-template-columns:1fr 1fr">
       <div>
-        <div class="cathead"><h1>Contactez-nous</h1><p>Commandez par téléphone ou WhatsApp : indiquez le produit, la taille et votre adresse. Nous vous livrons gratuitement partout en Tunisie et vous payez à la réception.</p></div>
+        <div class="cathead"><h1>Contactez-nous</h1><p>Commandez par téléphone ou WhatsApp : indiquez le produit, la taille et votre adresse. Nous vous livrons partout en Tunisie et vous payez à la réception.</p></div>
         <div class="safe" style="margin-bottom:20px">
-          <div>${I.store}<span><b>Boutique</b><br>Colisée Soula, local 137, Manar 2 — Tunis</span></div>
-          <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><b>Téléphone / WhatsApp</b><br><a href="tel:+21692689974">92 689 974</a></span></div>
-          <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span><b>E-mail</b><br><a href="mailto:lamedicaledetunisie@topnet.tn">lamedicaledetunisie@topnet.tn</a></span></div>
-          <div>${I.truck}<span><b>Livraison</b><br>Gratuite, partout en Tunisie</span></div>
+          <div>${I.store}<span><b>Boutique</b><br>${esc(SHOP.address)}${SHOP.hours?`<br>${esc(SHOP.hours)}`:''}</span></div>
+          <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span><b>Téléphone / WhatsApp</b><br><a href="${telHref()}">${esc(SHOP.phone)}</a></span></div>
+          <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span><b>E-mail</b><br><a href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a></span></div>
+          <div>${I.truck}<span><b>Livraison</b><br>${esc(shipInfo())}</span></div>
         </div>
-        <div class="buy"><a class="btn btn-b" href="tel:+21692689974">Appeler</a><a class="btn btn-wa" data-wa="Bonjour, je souhaite passer une commande.">${I.wa} WhatsApp</a></div>
+        <div class="buy"><a class="btn btn-b" href="${telHref()}">Appeler</a><a class="btn btn-wa" data-wa="Bonjour, je souhaite passer une commande.">${I.wa} WhatsApp</a></div>
       </div>
       <div style="border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:380px">
-        <iframe title="Carte" src="https://maps.google.com/maps?q=Colis%C3%A9e%20Soula%20Manar%202%20Tunis&z=15&output=embed" style="border:0;width:100%;height:100%;min-height:380px" loading="lazy"></iframe>
+        <iframe title="Carte" src="https://maps.google.com/maps?q=${encodeURIComponent(SHOP.address)}&z=15&output=embed" style="border:0;width:100%;height:100%;min-height:380px" loading="lazy"></iframe>
       </div>
     </div></div>`;
 }
@@ -869,6 +883,8 @@ function saveCart(){ store.set('cart',cart); drawCart(); }
 function addToCart(id, vi=0, q=1){
   const p = prodOf(id); const v = p.variants ? vi : null;
   const ex = cart.find(c=>c.id===id && c.v===v);
+  const inCart = cart.filter(c=>c.id===id).reduce((a,c)=>a+c.q,0);
+  if (p.stock!=null && inCart+q > p.stock){ q = p.stock - inCart; if (q<=0) return toast(`Stock maximum atteint (${p.stock})`); toast(`Il n'en reste que ${p.stock}`); }
   if (ex) ex.q += q; else cart.push({id, v, q});
   saveCart(); showAdded(p, v, q);
 }
@@ -892,8 +908,8 @@ function showAdded(p, v, q){
       <div>
         <h4>Il y a ${n} article${n>1?'s':''} dans votre panier.</h4>
         <div class="row"><span>Sous-total :</span><span>${money(sub)}</span></div>
-        <div class="row"><span>Livraison :</span><span class="g">Gratuite</span></div>
-        <div class="row t"><span>Total TTC :</span><span>${money(sub)}</span></div>
+        <div class="row"><span>Livraison :</span><span class="g">${shipCost(sub)?money(shipCost(sub)):'Gratuite'}</span></div>
+        <div class="row t"><span>Total TTC :</span><span>${money(sub+shipCost(sub))}</span></div>
         ${unpriced?'<div class="note" style="margin-top:6px">Les articles « prix sur demande » vous seront confirmés par téléphone.</div>':''}
         <div class="mbtns">
           <button class="btn btn-o" data-mclose>Continuer mes achats</button>
@@ -920,14 +936,15 @@ function drawCart(){
       <button class="x" data-crm="${k}" aria-label="Retirer">${I.x}</button></div>`; }).join('');
   foot.innerHTML = `<div class="tot"><span>Total</span><span>${money(total)}</span></div>
     ${unpriced?'<div class="note">Certains articles sont « prix sur demande » : le prix vous sera confirmé par téléphone.</div>':''}
-    <div class="note">Livraison gratuite · Paiement à la livraison</div>
+    <div class="note">${esc(shipShort())} · Paiement à la livraison</div>
     <a class="btn btn-g" href="#/commande" data-closeall>${I.cart} Finaliser la commande</a>
     <button class="btn btn-o" data-closeall>Continuer mes achats</button>`;
 }
 
 /* ---------- Commande (checkout en 4 étapes) ---------- */
 const GOUVS = ["Ariana","Béja","Ben Arous","Bizerte","Gabès","Gafsa","Jendouba","Kairouan","Kasserine","Kébili","Le Kef","Mahdia","La Manouba","Médenine","Monastir","Nabeul","Sfax","Sidi Bouzid","Siliana","Sousse","Tataouine","Tozeur","Tunis","Zaghouan"];
-const SHIP = { domicile:{name:"Livraison à domicile", info:"Partout en Tunisie, sous 24 à 72 h", price:0}, boutique:{name:"Retrait en boutique", info:"Colisée Soula, local 137, Manar 2 — Tunis", price:0} };
+const SHIP = { domicile:{name:"Livraison à domicile", info:"Partout en Tunisie, sous 24 à 72 h"}, boutique:{name:"Retrait en boutique", info:""} };
+const shipFor = (k, sub) => k==="boutique" ? 0 : shipCost(sub);
 let co = Object.assign({ step:1, titre:'M.', prenom:'', nom:'', email:'', tel:'', naiss:'', offres:false, cgv:false, adresse:'', gouv:'Tunis', ville:'', cp:'', note:'', ship:'domicile', pay:'livraison' }, store.get('client', {}));
 co.step = 1; co.cgv = false;
 let lastOrder = null;
@@ -939,7 +956,7 @@ function checkoutPage(){
   const head = (n, t) => `<div class="step-h"><span class="n">${n<s?'✓':n}</span>${t}${n<s?`<button class="edit" data-step="${n}">Modifier</button>`:''}</div>`;
   const val = k => esc(co[k]||'');
   const {n, sub, unpriced} = cartTotals();
-  const shipPrice = SHIP[co.ship].price;
+  const shipPrice = shipFor(co.ship, sub);
   return `<div class="wrap">
   <div class="crumb"><a href="#/">Accueil</a><span>›</span>Commande</div>
   <div class="co">
@@ -971,18 +988,18 @@ function checkoutPage(){
 
       <section class="step ${st(3)}">${head(3,'Mode de livraison')}
         ${s===3 ? `<form class="step-b" data-form="3">
-          ${Object.entries(SHIP).map(([k,m])=>`<label class="opt-card"><input type="radio" name="ship" value="${k}" ${co.ship===k?'checked':''}>${k==='domicile'?I.truck:I.store}<span><b>${m.name}</b><small>${m.info}</small></span><span class="pr">${m.price?money(m.price):'Gratuit'}</span></label>`).join('')}
+          ${Object.entries(SHIP).map(([k,m])=>`<label class="opt-card"><input type="radio" name="ship" value="${k}" ${co.ship===k?'checked':''}>${k==='domicile'?I.truck:I.store}<span><b>${m.name}</b><small>${k==='boutique'?esc(SHOP.address):m.info}${k==='domicile'&&+SHOP.ship_fee&&+SHOP.free_from?` · gratuite dès ${money(+SHOP.free_from)}`:''}</small></span><span class="pr">${shipFor(k,sub)?money(shipFor(k,sub)):'Gratuit'}</span></label>`).join('')}
           <div class="stepnext"><button class="btn btn-b">Continuer</button></div>
-        </form>` : s>3 ? `<div class="step-sum">${SHIP[co.ship].name} — gratuit</div>` : ''}
+        </form>` : s>3 ? `<div class="step-sum">${SHIP[co.ship].name} — ${shipPrice?money(shipPrice):'gratuit'}</div>` : ''}
       </section>
 
       <section class="step ${st(4)}">${head(4,'Paiement')}
         ${s===4 ? `<form class="step-b" data-form="4">
           <label class="opt-card"><input type="radio" name="pay" value="livraison" checked>${I.cash}<span><b>Paiement à la livraison</b><small>Vous payez en espèces à la réception de votre commande.</small></span></label>
-          <p class="note" style="margin:6px 0 16px">${ORDER_URL?'En cliquant sur « Commander », votre commande nous est transmise directement.':'En cliquant sur « Commander », votre commande est envoyée sur notre WhatsApp.'} Nous vous appelons ensuite pour la confirmer${unpriced?' et vous donner le prix des articles « prix sur demande »':''}.</p>
+          <p class="note" style="margin:6px 0 16px">En cliquant sur « Commander », votre commande nous est transmise directement. Nous vous appelons ensuite pour la confirmer${unpriced?' et vous donner le prix des articles « prix sur demande »':''}.</p>
           <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
           <div id="orderErr"></div>
-          <div class="stepnext"><button class="btn ${ORDER_URL?'btn-g':'btn-wa'}" style="text-transform:none;min-width:200px">${ORDER_URL?I.truck:I.wa} Commander</button></div>
+          <div class="stepnext"><button class="btn btn-g" style="text-transform:none;min-width:200px">${I.truck} Commander</button></div>
         </form>` : ''}
       </section>
     </div>
@@ -1030,12 +1047,12 @@ function buildOrder(){
     return { id:p.id, name:p.name, variant:v?v.name:'', qty:c.q, price:p.price||0, promo:p.promo?p.promo.badge:'', img:v?v.img:imgsOf(p)[0] }; });
   const boutique = co.ship==='boutique';
   return { ref, date:new Date().toISOString(), titre:co.titre, prenom:co.prenom, nom:co.nom, tel:co.tel, email:co.email,
-    gouv: boutique?'—':co.gouv, ville: boutique?'—':co.ville, adresse: boutique?'Retrait en boutique (Colisée Soula, Manar 2)':`${co.adresse}${co.cp?' '+co.cp:''}`,
-    ship:SHIP[co.ship].name, note:co.note, items, subtotal:sub, total:sub, unpriced };
+    gouv: boutique?'—':co.gouv, ville: boutique?'—':co.ville, adresse: boutique?`Retrait en boutique (${SHOP.address})`:`${co.adresse}${co.cp?' '+co.cp:''}`,
+    ship:SHIP[co.ship].name, note:co.note, items, subtotal:sub, shipping:shipFor(co.ship, sub), total:sub+shipFor(co.ship, sub), unpriced };
 }
 function waText(o){
   const lines = o.items.map(i=>`• ${i.name}${i.variant?` (${i.variant})`:''} × ${i.qty} — ${i.price?money(i.price*i.qty):'prix à confirmer'}`);
-  return `🛒 Nouvelle commande ${o.ref}\n\n${lines.join('\n')}\n\nSous-total : ${money(o.subtotal)}${o.unpriced?' (+ articles à confirmer)':''}\nLivraison : gratuite\nTotal TTC : ${money(o.total)}\n\n👤 ${o.titre} ${o.prenom} ${o.nom}\n📞 ${o.tel}${o.email?`\n✉️ ${o.email}`:''}\n📍 ${o.adresse}${o.ville!=='—'?`, ${o.ville} — ${o.gouv}`:''}\n🚚 ${o.ship}\n💵 Paiement à la livraison${o.note?`\n📝 ${o.note}`:''}`;
+  return `🛒 Nouvelle commande ${o.ref}\n\n${lines.join('\n')}\n\nSous-total : ${money(o.subtotal)}${o.unpriced?' (+ articles à confirmer)':''}\nLivraison : ${o.shipping?money(o.shipping):'gratuite'}\nTotal TTC : ${money(o.total)}\n\n👤 ${o.titre} ${o.prenom} ${o.nom}\n📞 ${o.tel}${o.email?`\n✉️ ${o.email}`:''}\n📍 ${o.adresse}${o.ville!=='—'?`, ${o.ville} — ${o.gouv}`:''}\n🚚 ${o.ship}\n💵 Paiement à la livraison${o.note?`\n📝 ${o.note}`:''}`;
 }
 function finishOrder(o, via){
   lastOrder = Object.assign(o, {via});
@@ -1044,17 +1061,21 @@ function finishOrder(o, via){
 }
 async function placeOrder(f){
   const o = buildOrder();
-  if (!ORDER_URL){ window.open(wa(waText(o)), '_blank', 'noopener'); return finishOrder(o, 'whatsapp'); }
   const btn = f.querySelector('.stepnext .btn'), label = btn.innerHTML;
   btn.disabled = true; btn.innerHTML = 'Envoi en cours…'; $('#orderErr').innerHTML = '';
   try {
-    const payload = Object.assign({}, o, { website: f.website.value, items: o.items.map(({img, ...rest})=>rest) });
-    const r = await fetch(ORDER_URL, { method:'POST', body: JSON.stringify(payload) }); // text/plain : pas de pré-requête CORS
-    const j = await r.json();
-    if (!j.ok) throw new Error(j.error || 'refus');
-    finishOrder(o, 'online');
+    const payload = { website: f.website.value, titre:co.titre, prenom:co.prenom, nom:co.nom, tel:co.tel, email:co.email,
+      gouv:co.gouv, ville:co.ville, adresse:`${co.adresse}${co.cp?' '+co.cp:''}`, note:co.note, ship:co.ship,
+      items: cart.map(c=>({ id:c.id, v:c.v, qty:c.q })) };
+    let r;
+    try { r = await fetch(API + '/order', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) }); }
+    catch(e){ throw Object.assign(new Error(''), {net:true}); }
+    const j = await r.json().catch(()=>({}));
+    if (!j.ok){ if (r.status===409) loadCatalog(); throw Object.assign(new Error(j.error || ''), {net: !j.error || r.status>=500}); }
+    finishOrder(Object.assign(j.order, { date: j.order.date || o.date }), 'online');
   } catch(err){
     btn.disabled = false; btn.innerHTML = label;
+    if (!err.net){ $('#orderErr').innerHTML = `<div class="note" style="background:#FDECEA;color:#B3261E;padding:12px 14px;border-radius:8px;margin-bottom:12px;font-size:13px">${esc(err.message)}</div>`; return; }
     $('#orderErr').innerHTML = `<div class="note" style="background:#FDECEA;color:#B3261E;padding:12px 14px;border-radius:8px;margin-bottom:12px;font-size:13px">
       La commande n'a pas pu être envoyée (connexion ?). Réessayez, ou envoyez-la par WhatsApp :
       <a class="btn btn-wa btn-sm" style="margin-top:8px" target="_blank" rel="noopener" href="${wa(waText(o))}" id="waFallback">${I.wa} Envoyer par WhatsApp</a></div>`;
@@ -1072,7 +1093,7 @@ function thanksPage(){
       <div class="ok"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></div>
       <small>${wa1?'Commande prête':'Commande confirmée'}</small>
       <h1>Merci pour votre commande !</h1>
-      <p>${wa1?'WhatsApp s\'est ouvert avec le détail : <b>appuyez sur « Envoyer »</b> pour nous la transmettre.':'Nous avons bien reçu votre commande et nous la préparons. Nous vous appelons très vite pour confirmer la livraison.'}${!wa1&&o.email?` Un e-mail de confirmation a été envoyé à <b>${esc(o.email)}</b>.`:''}</p>
+      <p>${wa1?'WhatsApp s\'est ouvert avec le détail : <b>appuyez sur « Envoyer »</b> pour nous la transmettre.':'Nous avons bien reçu votre commande et nous la préparons. Nous vous appelons très vite pour confirmer la livraison.'}${!wa1&&o.email&&o.emailed?` Un e-mail de confirmation a été envoyé à <b>${esc(o.email)}</b>.`:''}</p>
       <span class="ty-date">Commande <b>${o.ref}</b> · passée le ${date}</span>
     </div>
     <section class="ty-card">
@@ -1081,7 +1102,7 @@ function thanksPage(){
         <div><b>${esc(i.name)}</b>${i.variant?`<div class="ty-tags"><span>Coloris : <b>${esc(i.variant)}</b></span></div>`:''}</div>
         <span class="ty-pr">${i.price?money(i.price*i.qty):'Prix à confirmer'}</span></div>`).join('')}
       <div class="ty-row"><span>Sous-total</span><span>${money(o.subtotal)}</span></div>
-      <div class="ty-row"><span>Livraison</span><span>Gratuite</span></div>
+      <div class="ty-row"><span>Livraison</span><span>${o.shipping?money(o.shipping):'Gratuite'}</span></div>
       <div class="ty-row t"><span>Total</span><span>${money(o.total)}</span></div>
       ${o.unpriced?'<p class="note">+ articles « prix sur demande », prix confirmé par téléphone.</p>':''}
     </section>
@@ -1100,13 +1121,13 @@ function thanksPage(){
     <div class="ty-next">
       ${step('<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>',1,'Commande reçue','Votre commande est enregistrée.',true)}
       ${step('<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',2,'Appel de confirmation','Nous vous appelons pour confirmer la commande.',false)}
-      ${step(I.truck,3,'Livraison','Livraison gratuite, vous payez à la réception.',false)}
+      ${step(I.truck,3,'Livraison',`${o.shipping?'Livraison':'Livraison gratuite'}, vous payez à la réception.`,false)}
     </div>
     <div style="text-align:center;margin:30px 0 10px">
       ${wa1?`<a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(waText(o))}" style="margin:0 6px 10px">${I.wa} Rouvrir WhatsApp</a>`:''}
       <a class="btn" href="#/" style="background:var(--ink);color:#fff;padding:14px 30px;margin:0 6px 10px">Continuer mes achats →</a>
     </div>
-    <p class="ty-help">Une question sur votre commande ? Appelez-nous au <a href="tel:+21692689974">92 689 974</a>${' '}ou écrivez à <a href="mailto:lamedicaledetunisie@topnet.tn">lamedicaledetunisie@topnet.tn</a>.</p>
+    <p class="ty-help">Une question sur votre commande ? Appelez-nous au <a href="${telHref()}">${esc(SHOP.phone)}</a>${' '}ou écrivez à <a href="mailto:${esc(SHOP.email)}">${esc(SHOP.email)}</a>.</p>
   </div>`;
 }
 
@@ -1128,7 +1149,7 @@ document.addEventListener('click', e=>{
   else if (d.var!==undefined){ ppState.v=+d.var; render(); }
   else if (d.thumb!==undefined){ const p=prodOf(location.hash.split('/')[2]); if(p.variants) ppState.v=+d.thumb; else ppState.i=+d.thumb; render(); }
   else if (d.qty){ ppState.q=Math.max(1,(+($('#qtyIn').value)||1)+(+d.qty)); render(); }
-  else if (d.cq!==undefined){ const c=cart[+d.cq]; c.q+=+d.d; if(c.q<1) cart.splice(+d.cq,1); saveCart(); }
+  else if (d.cq!==undefined){ const c=cart[+d.cq], p=prodOf(c.id); if(+d.d>0 && p && p.stock!=null && cart.filter(x=>x.id===c.id).reduce((a,x)=>a+x.q,0)>=p.stock) return toast(`Stock maximum atteint (${p.stock})`); c.q+=+d.d; if(c.q<1) cart.splice(+d.cq,1); saveCart(); }
   else if (d.crm!==undefined){ cart.splice(+d.crm,1); saveCart(); }
   else if (d.step){ co.step=+d.step; render(); }
   else if (d.close!==undefined || d.closeall!==undefined){ closeAll(); }
@@ -1158,19 +1179,31 @@ window.addEventListener('scroll', ()=>$('#totop').classList.toggle('on', scrollY
 $('#totop').onclick = ()=>window.scrollTo({top:0,behavior:'smooth'});
 
 /* ---------- Init ---------- */
-const catMenu = CATEGORIES.map(c=>`<a href="#/c/${c.id}">${ico(c.icon)}${c.name}</a>`).join('');
-$('#navMenu').innerHTML = catMenu;
-$('#mnavBody').innerHTML = `<a href="#/">Accueil</a><a href="#/promos" data-l="promos" hidden style="color:#E0352B;font-weight:600">🔥 Promos</a><a href="#/c/tous">Tous les produits</a>${catMenu}<a href="#/nouveautes">Nouveautés</a><a href="#/marques">Nos marques</a><a href="#/contact">Contact</a>`;
-$('#searchCat').innerHTML += CATEGORIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
-$('#footCats').innerHTML = CATEGORIES.map(c=>`<li><a href="#/c/${c.id}">${c.name}</a></li>`).join('');
+function buildMenus(){
+  const catMenu = CATEGORIES.map(c=>`<a href="#/c/${c.id}">${ico(c.icon)}${esc(c.name)}</a>`).join('');
+  $('#navMenu').innerHTML = catMenu;
+  $('#mnavBody').innerHTML = `<a href="#/">Accueil</a><a href="#/promos" data-l="promos" hidden style="color:#E0352B;font-weight:600">🔥 Promos</a><a href="#/c/tous">Tous les produits</a>${catMenu}<a href="#/nouveautes">Nouveautés</a><a href="#/marques">Nos marques</a><a href="#/contact">Contact</a>`;
+  const sel = $('#searchCat').value;
+  $('#searchCat').innerHTML = '<option value="">Toutes les catégories</option>' + CATEGORIES.map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${esc(c.name)}</option>`).join('');
+  $('#footCats').innerHTML = CATEGORIES.map(c=>`<li><a href="#/c/${c.id}">${esc(c.name)}</a></li>`).join('');
+}
+function applyShop(){
+  document.querySelectorAll('[data-s]').forEach(e=>{ const k=e.dataset.s; e.textContent = k==='shipinfo' ? shipInfo() : (SHOP[k]||''); });
+  document.querySelectorAll('[data-s-tel]').forEach(a=>a.href=telHref());
+  document.querySelectorAll('[data-s-mail]').forEach(a=>a.href='mailto:'+SHOP.email);
+  document.querySelectorAll('[data-s-fb]').forEach(a=>{ a.href=SHOP.facebook||'#'; a.closest('li').hidden=!SHOP.facebook; });
+  document.querySelectorAll('[data-s-hours-row]').forEach(r=>r.hidden=!SHOP.hours);
+  $('#topbar').innerHTML = `🚚 <b>${esc(shipShort())}</b> partout en Tunisie · Paiement à la livraison · Commandes : <b>${esc(SHOP.phone)}</b>`;
+  const lg = $('.logo');
+  if (SHOP.logo) lg.innerHTML = `<img class="logo-img" src="${esc(img(SHOP.logo))}" alt="${esc(SHOP.name)}">`;
+  bindWa(document);
+}
+buildMenus();
 $('#yr').textContent = new Date().getFullYear();
 bindWa(document);
-/* ---------- Catalogue depuis Google Sheets (onglet « Produits ») ---------- */
+/* ---------- Catalogue depuis la base (API /api/catalog) ---------- */
 const slug = s => norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const yes = s => ['oui','yes','x','1','vrai','true'].includes(norm(String(s||'')).trim());
-const no  = s => ['non','no','0','faux','false','rupture'].includes(norm(String(s||'')).trim());
-const findCat = v => { const k = norm(String(v||'')).trim(); return CATEGORIES.find(c => c.id===k || norm(c.name)===k || slug(c.name)===slug(k)); };
-/* Promo : colonnes « Promo type » (% ou DT), « Promo valeur », « Texte promo », « Fin promo » */
+/* Promotions : remise en % ou en DT, avec date de fin facultative */
 const num = s => parseFloat(String(s??'').replace(/\s/g,'').replace(',','.'));
 const fmtN = n => String(+(+n).toFixed(3)).replace('.',',');
 function parseDay(s){
@@ -1190,53 +1223,51 @@ function promoOf(price, type, val, label, end){
   if (!(final>0) || final>=price) return null;
   return { final, badge: pct ? `-${fmtN(val)}%` : `-${fmtN(val)} DT`, label: String(label||'').trim() || 'PROMO', end: endD };
 }
-function rowToProduct(r){
-  const name = (r.nom||'').trim(); if (!name) return null;
-  const cat = findCat(r.categorie); if (!cat) { console.warn('Catégorie inconnue :', r.categorie, '→', name); return null; }
-  const subK = slug(r.sous_categorie||'');
-  const sub = subK ? (cat.subs.find(s => s.id===subK || slug(s.name)===subK)||{}).id : undefined;
-  const price = parseFloat(String(r.prix||'').replace(/\s/g,'').replace(',','.'));
-  const list = s => String(s||'').split(/[;\n]/).map(x=>x.trim()).filter(Boolean);
-  const p = { id: (r.id||'').trim() || slug(name), name, brand:(r.marque||'').trim() || undefined, cat:cat.id, sub,
-    price: price>0 ? price : null, desc:(r.description||'').trim(), isNew: yes(r.nouveau), out: no(r.disponible) };
-  const promo = promoOf(p.price, r.promo_type, r.promo_valeur, r.texte_promo, r.fin_promo);
-  if (promo) { p.promo = promo; p.oldPrice = p.price; p.price = promo.final; }
-  const vars = list(r.coloris).map(v => { const [n, im, col] = v.split('|').map(x=>(x||'').trim()); return n && im ? {name:n, img:im, col: col || '#B9C2C8'} : null; }).filter(Boolean);
-  if (vars.length) p.variants = vars; else p.imgs = list(r.photos).length ? list(r.photos) : [''];
-  const specs = list(r.caracteristiques).map(s => { const i = s.indexOf(':'); return i>0 ? [s.slice(0,i).trim(), s.slice(i+1).trim()] : null; }).filter(Boolean);
-  if (specs.length) p.specs = specs;
+function prepProduct(p, cats){
+  if (!p || !p.name || !cats.some(c=>c.id===p.cat)) return null;
+  p = Object.assign({}, p);
+  if (p.sub) p.sub = slug(p.sub);
+  p.out = p.stock===0;
+  if (p.promo && p.promo.type){ const pr = promoOf(p.price, p.promo.type, p.promo.value, p.promo.label, p.promo.end); delete p.promo; if (pr){ p.promo = pr; p.oldPrice = p.price; p.price = pr.final; } }
+  else delete p.promo;
+  if (!p.variants) delete p.variants;
   return p;
 }
-function applyProducts(rows){
-  const list = (rows||[]).map(rowToProduct).filter(Boolean);
-  if (list.length < 1) return false;
-  const seen = new Set(); list.forEach(p => { while (seen.has(p.id)) p.id += '-2'; seen.add(p.id); });
+function applyCatalog(j){
+  if (!j || !Array.isArray(j.categories) || !j.categories.length || !Array.isArray(j.products)) return false;
+  const cats = j.categories.map(c=>({ id:c.id, name:c.name, icon:c.icon, desc:c.desc||'', subs:[] }));
+  const list = j.products.map(p=>prepProduct(p, cats)).filter(Boolean);
+  // sous-catégories : celles utilisées par les produits
+  list.forEach(p=>{ if(!p.sub) return; const c=cats.find(x=>x.id===p.cat); const raw=j.products.find(x=>x.id===p.id).sub;
+    if (!c.subs.some(s=>s.id===p.sub)) c.subs.push({ id:p.sub, name:raw }); });
+  CATEGORIES.length = 0; CATEGORIES.push(...cats);
   PRODUCTS.length = 0; PRODUCTS.push(...list);
+  if (j.shop) SHOP = Object.assign(SHOP, j.shop);
   cart = cart.filter(c => { const p = prodOf(c.id); return p && (c.v===null || (p.variants && p.variants[c.v])); });
   store.set('cart', cart);
   return true;
 }
-async function loadSheetProducts(){
-  if (!ORDER_URL) return;
-  const cached = store.get('prodCache', null);
-  if (cached && applyProducts(cached)) refreshView();
+async function loadCatalog(){
   try {
-    const r = await fetch(ORDER_URL + (ORDER_URL.includes('?')?'&':'?') + 'action=products', {cache:'no-store'});
+    const r = await fetch(API + '/catalog', {cache:'no-store'});
     const j = await r.json();
-    if (j.ok && j.products && j.products.length && applyProducts(j.products)) { store.set('prodCache', j.products); refreshView(); }
-  } catch(e) { /* pas de connexion : on garde le catalogue intégré ou le dernier connu */ }
+    if (j.ok && applyCatalog(j)) { store.set('catalog', {categories:j.categories, products:j.products, shop:j.shop}); refreshView(); }
+  } catch(e) { /* pas de connexion : on garde le dernier catalogue connu */ }
 }
 function updatePromoNav(){ const has = promos().length>0; document.querySelectorAll('[data-l="promos"]').forEach(a=>a.hidden=!has); }
 function refreshView(){
+  buildMenus(); applyShop();
   updatePromoNav();
   drawCart();
   if (!/^#\/(commande|merci)/.test(location.hash)) render();
 }
 
+if (applyCatalog(store.get('catalog', null))) buildMenus();
+applyShop();
 updatePromoNav();
 drawCart();
 render();
-loadSheetProducts();
+loadCatalog();
 </script>
 </body>
 </html>
