@@ -121,6 +121,15 @@ function definirMotDePasse() {
   setMotDePasse_(p);
   ui.alert('Mot de passe enregistré. Utilisez-le pour vous connecter sur la page admin.html du site.');
 }
+// MOT DE PASSE OUBLIÉ : en haut de l'éditeur Apps Script, choisissez « reinitialiserMotDePasse »
+// dans la liste des fonctions, puis cliquez sur ▶ Exécuter. Le mot de passe redevient celui de départ.
+function reinitialiserMotDePasse() {
+  const props = PropertiesService.getScriptProperties();
+  props.deleteProperty('ADMIN_SEL');
+  props.deleteProperty('ADMIN_HASH');
+  CacheService.getScriptCache().remove('admin_essais');
+  console.log('Mot de passe admin remis à celui de départ.');
+}
 function setMotDePasse_(p) {
   const props = PropertiesService.getScriptProperties();
   const sel = Utilities.getUuid();
@@ -136,7 +145,7 @@ function admin_(o) {
   const cache = CacheService.getScriptCache();
   const essais = Number(cache.get('admin_essais') || 0);
   if (essais >= 10) return json_({ ok: false, error: 'Trop d’essais. Réessayez dans 15 minutes.' });
-  if (hash_(sel, o.pwd) !== attendu) {
+  if (hash_(sel, String(o.pwd || '').trim()) !== attendu) {
     cache.put('admin_essais', String(essais + 1), 900);
     Utilities.sleep(700);
     return json_({ ok: false, error: 'BAD_PASSWORD' });

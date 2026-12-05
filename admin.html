@@ -221,7 +221,7 @@ async function api(action, extra={}){
 $('#loginForm').onsubmit = async e => {
   e.preventDefault();
   const b = $('#loginBtn'); b.disabled = true; b.textContent = 'Connexion…'; $('#loginErr').innerHTML = '';
-  PWD = $('#pwd').value;
+  PWD = $('#pwd').value.trim();
   try { await api('admin_login'); sessionStorage.setItem('lmt_admin', PWD); start(); }
   catch(err){ PWD=''; $('#loginErr').innerHTML = `<div class="err">${esc(err.message)}</div>`; }
   b.disabled = false; b.textContent = 'Se connecter';

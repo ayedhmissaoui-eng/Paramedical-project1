@@ -115,7 +115,7 @@ l'ancien prix barré, et apparaissent dans la section **« Promos du moment »**
 - Pour arrêter une promo : 🔥 → **Aucune** → Enregistrer. Une promo dont la date de fin est passée disparaît toute seule.
 - Le changement apparaît sur le site en moins d'une minute.
 - Les colonnes peuvent aussi se remplir à la main dans le tableau : Promo type = `%` ou `DT`, Promo valeur = `20`, Fin promo = `2026-12-31` ou `31/12/2026`.
-- Mot de passe oublié : dans le Google Sheets, menu **🛒 Boutique → Définir le mot de passe admin**. Après 10 essais faux, la connexion est bloquée 15 minutes.
+- Mot de passe oublié : dans Apps Script, choisissez la fonction **reinitialiserMotDePasse** en haut puis **▶ Exécuter** : le mot de passe redevient celui de départ. Après 10 essais faux, la connexion est bloquée 15 minutes.
 
 ---
 
