@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — La Médicale de Tunisie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1F9D55;--green-d:#178045;--green-l:#E8F5EE;--red:#E0352B;--ink:#1F2A30;--muted:#6B7780;--line:#E6E9EC;--bg:#F4F6F8;--side:#18232A}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Rubik,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.5}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+
+/* Connexion */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lbox{background:#fff;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.08);padding:34px 30px;width:380px;max-width:100%}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;line-height:1.2}
+.brand i{width:42px;height:42px;border-radius:11px;background:var(--green);color:#fff;display:grid;place-items:center;font-style:normal;font-size:24px;flex:none}
+.lbox h1{font-size:20px;margin:24px 0 4px}
+.lbox p{color:var(--muted);margin-bottom:18px}
+.in{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;outline:0;background:#fff}
+.in:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(31,157,85,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;font-weight:600;padding:11px 18px;transition:background .15s}
+.btn-g{background:var(--green);color:#fff}.btn-g:hover{background:var(--green-d)}
+.btn-g:disabled{opacity:.6;cursor:wait}
+.btn-o{border:1px solid var(--line);background:#fff}.btn-o:hover{border-color:var(--ink)}
+.err{background:#FDECEA;color:#B3261E;border-radius:8px;padding:10px 12px;font-size:13px;margin-top:12px}
+
+/* Mise en page */
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:var(--side);color:#fff;padding:22px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side .brand{padding:0 8px 26px}
+.side nav a{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;font-weight:500;text-decoration:none;margin-bottom:4px}
+.side nav a.on{background:var(--green)}
+.side nav a:not(.on):hover{background:rgba(255,255,255,.07)}
+.side nav a em{margin-left:auto;font-style:normal;background:#F59E0B;color:#fff;font-size:12px;font-weight:700;border-radius:20px;padding:1px 8px}
+.side .bot{margin-top:auto;display:grid;gap:10px;padding:0 10px;font-size:14px}
+.side .bot a,.side .bot button{text-align:left;text-decoration:underline;color:#C9D3D8}
+.side .bot a:hover,.side .bot button:hover{color:#fff}
+main{padding:30px 34px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.top h1{font-size:28px;font-weight:700}
+.top p{color:var(--muted)}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.filters .in{width:240px;padding:10px 14px}
+.filters select.in{width:240px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:30px;padding:8px 15px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.tbl{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.04);overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:600}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#FAFBFC}
+.th{width:54px;height:54px;border-radius:10px;object-fit:cover;background:var(--green-l);border:1px solid var(--line)}
+.nm{font-weight:500}
+.nm small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.pr{text-align:right;white-space:nowrap;font-weight:600}
+.pr.sale{color:var(--red)}
+.pr s{display:block;color:var(--muted);font-weight:400;font-size:12.5px}
+.pill{display:inline-block;background:#FDECEA;color:var(--red);font-weight:700;font-size:12.5px;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.pill.exp{background:#F1F3F5;color:var(--muted)}
+.pill small{display:block;font-weight:400;font-size:11px}
+.ibtn{width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:#fff;display:inline-grid;place-items:center;font-size:16px}
+.ibtn:hover{border-color:var(--red)}
+.empty{padding:50px 20px;text-align:center;color:var(--muted)}
+.loading{padding:60px;text-align:center;color:var(--muted)}
+
+/* Fenêtre promo */
+.modal{position:fixed;inset:0;background:rgba(15,25,30,.5);display:grid;place-items:center;padding:16px;z-index:50}
+.mbox{background:#fff;border-radius:16px;width:860px;max-width:100%;max-height:94vh;display:flex;flex-direction:column;overflow:hidden}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
+.mh h2{font-size:19px}
+.mh button{width:36px;height:36px;border-radius:50%;background:var(--bg);font-size:18px}
+.mb{padding:22px 24px;overflow:auto;display:grid;grid-template-columns:200px 1fr;gap:22px}
+.mb .ph{width:200px;height:200px;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:var(--green-l)}
+.mb .nm{font-size:16px;margin-top:10px}
+.fld label{display:block;font-weight:500;color:#4A5560;margin-bottom:6px;font-size:13px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pbox{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px;transition:.2s}
+.pbox.act{border-color:#F5B5AE;background:#FFF7F6}
+.pbox h3{font-size:15px;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin-bottom:14px}
+.seg button{padding:9px 16px;font-weight:500;font-size:13px}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button.on.r{background:var(--red)}
+.prev{display:flex;gap:16px;align-items:center;margin-top:16px}
+.pcard{position:relative;width:150px;height:150px;border-radius:12px;overflow:hidden;border:1px solid var(--line);flex:none;background:#fff}
+.pcard img{width:100%;height:100%;object-fit:cover}
+.rib{position:absolute;top:14px;left:-34px;width:120px;transform:rotate(-45deg);background:var(--red);color:#fff;text-align:center;font-weight:700;font-size:11px;padding:4px 0}
+.pband{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,#E0352B,#FF7A3D);color:#fff;text-align:center;font-weight:700;font-size:11px;padding:5px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prev .big{font-size:22px;font-weight:700;color:var(--red)}
+.prev .big s{font-size:15px;color:var(--muted);font-weight:400;margin-left:8px}
+.prev p{color:var(--muted)}
+.mf{display:flex;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:30px;font-weight:500;z-index:60}
+
+@media(max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px}
+  .side .brand{padding:0}
+  .side nav{display:none}
+  .side .bot{margin:0 0 0 auto;display:flex;gap:14px}
+  main{padding:20px 14px}
+  .mb{grid-template-columns:1fr}.mb .ph{width:120px;height:120px}
+  .row{grid-template-columns:1fr}
+  .filters .in,.filters select.in{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <form class="lbox" id="loginForm">
+    <div class="brand"><i>+</i>La Médicale de Tunisie</div>
+    <h1>Espace administrateur</h1>
+    <p>Gérez les promotions de la boutique.</p>
+    <input class="in" type="password" id="pwd" placeholder="Mot de passe" autocomplete="current-password" required>
+    <button class="btn btn-g" style="width:100%;margin-top:12px" id="loginBtn">Se connecter</button>
+    <div id="loginErr"></div>
+  </form>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="brand"><i>+</i>La Médicale de<br>Tunisie</div>
+    <nav><a class="on" href="#">🔥 Promotions <em id="nPromo">0</em></a></nav>
+    <div class="bot">
+      <a href="./" target="_blank" rel="noopener">↗ Voir la boutique</a>
+      <button id="pwdBtn">Mot de passe</button>
+      <button id="logout">Déconnexion</button>
+    </div>
+  </aside>
+  <main>
+    <div class="top">
+      <div><h1>Produits &amp; promos</h1><p>Cliquez sur 🔥 pour mettre un produit en promo. Le changement apparaît sur le site en moins d'une minute.</p></div>
+      <button class="btn btn-o" id="reload">↻ Actualiser</button>
+    </div>
+    <div class="filters">
+      <input class="in" id="q" type="search" placeholder="Rechercher…">
+      <select class="in" id="cat"><option value="">Toutes les catégories</option></select>
+      <button class="chip on" data-f="all">Tous</button>
+      <button class="chip" data-f="promo">🔥 En promo</button>
+      <button class="chip" data-f="exp">⏱ Promos terminées</button>
+    </div>
+    <div class="tbl" id="tbl"><div class="loading">Chargement des produits…</div></div>
+  </main>
+</div>
+
+<div class="modal" id="modal" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="config.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const num = s => parseFloat(String(s ?? '').replace(/\s/g,'').replace(',','.'));
+const fmtN = n => String(+(+n).toFixed(3)).replace('.',',');
+const money = n => (+n).toFixed(3).replace('.',',') + ' DT';
+const img = n => {
+  n = String(n||'').trim();
+  if (!n) return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#E8F5EE"/><path d="M200 150v100M150 200h100" stroke="#2A9D5C" stroke-width="18" stroke-linecap="round"/></svg>');
+  const d = n.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  if (d) return `https://lh3.googleusercontent.com/d/${d[1]}=w400`;
+  if (/^https?:\/\//.test(n)) return n;
+  return /\.\w{3,4}$/.test(n) ? `images/${n}` : `images/${n}.jpg`;
+};
+const photoOf = r => {
+  const list = s => String(s||'').split(/[;\n]/).map(x=>x.trim()).filter(Boolean);
+  const col = list(r.coloris)[0]; if (col) return (col.split('|')[1]||'').trim();
+  return list(r.photos)[0] || '';
+};
+function parseDay(s){
+  s = String(s||'').trim(); let m;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1], m[2]-1, +m[3], 23, 59, 59);
+  if ((m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/))) return new Date(+m[3], m[2]-1, +m[1], 23, 59, 59);
+  return null;
+}
+const isoDay = d => d ? `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}` : '';
+// Même calcul que la boutique (index.html)
+function promoCalc(price, type, val, label, end){
+  type = norm(type).trim(); val = num(val);
+  const pct = type==='%' || type.startsWith('pour') || type==='pct', dt = ['dt','tnd'].includes(type) || type.startsWith('dinar');
+  if (!(price>0) || !(val>0) || (!pct && !dt)) return null;
+  const endD = parseDay(end);
+  const final = Math.round((pct ? price*(1-val/100) : price-val) * 1000) / 1000;
+  if (!(final>0) || final>=price) return null;
+  return { type: pct?'%':'DT', val, final, badge: pct ? `-${fmtN(val)}%` : `-${fmtN(val)} DT`,
+    label: String(label||'').trim() || 'PROMO', end: endD, expired: !!(endD && endD < new Date()) };
+}
+const promoOfRow = r => promoCalc(num(r.prix), r.promo_type, r.promo_valeur, r.texte_promo, r.fin_promo);
+
+let PWD = sessionStorage.getItem('lmt_admin') || '';
+let ROWS = [], filter = 'all';
+
+function toast(m){ const t=$('#toast'); t.textContent=m; t.hidden=false; clearTimeout(t._t); t._t=setTimeout(()=>t.hidden=true,2600); }
+async function api(action, extra={}){
+  if (!ORDER_URL) throw new Error('Adresse du script Google manquante dans config.js');
+  const r = await fetch(ORDER_URL, { method:'POST', body: JSON.stringify(Object.assign({ action, pwd: PWD }, extra)) });
+  const j = await r.json();
+  if (!j.ok){
+    if (j.error==='BAD_PASSWORD' && action!=='admin_login') { logout(); throw new Error('Session expirée, reconnectez-vous.'); }
+    throw new Error(j.error==='BAD_PASSWORD' ? 'Mot de passe incorrect.'
+      : j.error==='NO_PASSWORD' ? 'Aucun mot de passe défini. Dans le Google Sheets : menu « 🛒 Boutique » → « Définir le mot de passe admin ».'
+      : j.error || 'Erreur');
+  }
+  return j;
+}
+
+/* ---------- Connexion ---------- */
+$('#loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const b = $('#loginBtn'); b.disabled = true; b.textContent = 'Connexion…'; $('#loginErr').innerHTML = '';
+  PWD = $('#pwd').value;
+  try { await api('admin_login'); sessionStorage.setItem('lmt_admin', PWD); start(); }
+  catch(err){ PWD=''; $('#loginErr').innerHTML = `<div class="err">${esc(err.message)}</div>`; }
+  b.disabled = false; b.textContent = 'Se connecter';
+};
+function logout(){ PWD=''; sessionStorage.removeItem('lmt_admin'); $('#app').hidden=true; $('#login').hidden=false; $('#pwd').value=''; }
+$('#logout').onclick = logout;
+
+async function start(){
+  $('#login').hidden = true; $('#app').hidden = false;
+  await load();
+}
+async function load(){
+  $('#tbl').innerHTML = '<div class="loading">Chargement des produits…</div>';
+  try {
+    const j = await api('admin_products');
+    ROWS = j.rows || [];
+    const cats = [...new Set(ROWS.map(r=>r.categorie).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+    const cur = $('#cat').value;
+    $('#cat').innerHTML = '<option value="">Toutes les catégories</option>' + cats.map(c=>`<option ${c===cur?'selected':''}>${esc(c)}</option>`).join('');
+    draw();
+  } catch(err){ $('#tbl').innerHTML = `<div class="empty">${esc(err.message)}</div>`; }
+}
+$('#reload').onclick = load;
+
+/* ---------- Tableau ---------- */
+function draw(){
+  const q = norm($('#q').value).trim(), cat = $('#cat').value;
+  const active = ROWS.filter(r => { const p = promoOfRow(r); return p && !p.expired; });
+  $('#nPromo').textContent = active.length;
+  const list = ROWS.filter(r => {
+    const p = promoOfRow(r);
+    if (filter==='promo' && !(p && !p.expired)) return false;
+    if (filter==='exp' && !(p && p.expired)) return false;
+    if (cat && r.categorie!==cat) return false;
+    return !q || norm([r.nom, r.marque, r.categorie].join(' ')).includes(q);
+  });
+  if (filter==='promo') list.sort((a,b)=>(promoOfRow(a).end||Infinity)-(promoOfRow(b).end||Infinity));
+  if (!list.length){ $('#tbl').innerHTML = `<div class="empty">${filter==='promo'?'Aucune promo en cours. Cliquez sur 🔥 à côté d\'un produit pour en créer une.':'Aucun produit.'}</div>`; return; }
+  $('#tbl').innerHTML = `<table><thead><tr><th></th><th>Produit</th><th>Catégorie</th><th style="text-align:right">Prix</th><th>Promo</th><th></th></tr></thead><tbody>
+    ${list.map(r => { const p = promoOfRow(r), price = num(r.prix);
+      return `<tr>
+        <td><img class="th" src="${esc(img(photoOf(r)))}" alt="" loading="lazy"></td>
+        <td class="nm">${esc(r.nom)}${r.marque?`<small>${esc(r.marque)}</small>`:''}</td>
+        <td>${esc(r.categorie)}</td>
+        <td class="pr ${p&&!p.expired?'sale':''}">${!(price>0) ? '<span style="color:var(--muted);font-weight:400">Sur demande</span>' : p&&!p.expired ? `${money(p.final)}<s>${money(price)}</s>` : money(price)}</td>
+        <td>${p ? `<span class="pill ${p.expired?'exp':''}">${p.badge}${p.end?`<small>${p.expired?'terminée le':'jusqu\'au'} ${p.end.toLocaleDateString('fr-FR')}</small>`:''}</span>` : ''}</td>
+        <td style="text-align:right"><button class="ibtn" data-edit="${r._row}" title="Modifier la promo">🔥</button></td>
+      </tr>`; }).join('')}
+  </tbody></table>`;
+}
+$('#q').oninput = draw;
+$('#cat').onchange = draw;
+document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
+  filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on', x===b)); draw();
+});
+$('#tbl').addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) edit(+b.dataset.edit); });
+
+/* ---------- Fenêtre promo ---------- */
+let ed = null;
+function edit(row){
+  const r = ROWS.find(x=>x._row===row); if (!r) return;
+  const p = promoOfRow(r);
+  ed = { r, prix: r.prix || '', type: p ? p.type : '', val: p ? fmtN(p.val) : '', label: r.texte_promo || '', end: p && p.end ? isoDay(p.end) : '' };
+  drawModal();
+  $('#modal').hidden = false;
+}
+function drawModal(){
+  const r = ed.r;
+  $('#modal').innerHTML = `<form class="mbox" id="pform">
+    <div class="mh"><h2>Promotion</h2><button type="button" data-close aria-label="Fermer">×</button></div>
+    <div class="mb">
+      <div><img class="ph" src="${esc(img(photoOf(r)))}" alt=""><div class="nm">${esc(r.nom)}</div><div style="color:var(--muted)">${esc(r.categorie)}</div></div>
+      <div>
+        <div class="fld" style="max-width:260px"><label>Prix de vente (DT) *</label><input class="in" name="prix" value="${esc(ed.prix)}" inputmode="decimal" placeholder="ex : 45,500"></div>
+        <div class="pbox ${ed.type?'act':''}">
+          <h3>🔥 Promotion</h3>
+          <div class="seg">
+            <button type="button" data-type="" class="${!ed.type?'on':''}">Aucune</button>
+            <button type="button" data-type="%" class="${ed.type==='%'?'on r':''}">En % (ex : -20%)</button>
+            <button type="button" data-type="DT" class="${ed.type==='DT'?'on r':''}">En DT (ex : -35 DT)</button>
+          </div>
+          ${ed.type ? `<div class="row">
+            <div class="fld"><label>Remise en ${ed.type} *</label><input class="in" name="val" value="${esc(ed.val)}" inputmode="decimal" placeholder="ex : ${ed.type==='%'?'20':'35'}"></div>
+            <div class="fld"><label>Texte de la bande (optionnel)</label><input class="in" name="label" value="${esc(ed.label)}" maxlength="40" placeholder="PROMO"></div>
+            <div class="fld"><label>Fin de la promo (optionnel)</label><input class="in" type="date" name="end" value="${esc(ed.end)}"></div>
+          </div>
+          <div class="prev" id="prev"></div>` : '<p style="color:var(--muted)">Pas de promotion sur ce produit.</p>'}
+        </div>
+        <div id="formErr"></div>
+      </div>
+    </div>
+    <div class="mf"><button type="button" class="btn btn-o" data-close>Annuler</button><button class="btn btn-g" id="saveBtn">Enregistrer</button></div>
+  </form>`;
+  drawPreview();
+}
+function drawPreview(){
+  const box = $('#prev'); if (!box) return;
+  const p = promoCalc(num(ed.prix), ed.type, ed.val, ed.label, ed.end);
+  const pic = `<div class="pcard"><img src="${esc(img(photoOf(ed.r)))}" alt="">${p?`<span class="rib">${p.badge}</span><span class="pband">${esc(p.label)} ${p.badge}</span>`:''}</div>`;
+  box.innerHTML = pic + (p
+    ? `<div><div class="big">${money(p.final)}<s>${money(num(ed.prix))}</s></div><p>Économie : ${money(num(ed.prix)-p.final)}${p.end?` · jusqu'au ${p.end.toLocaleDateString('fr-FR')}`:''}</p>${p.expired?'<p style="color:var(--red)">Cette date est déjà passée : la promo ne s\'affichera pas.</p>':''}</div>`
+    : `<p>Saisissez le prix et la remise pour voir l'aperçu.</p>`);
+}
+$('#modal').addEventListener('input', e => {
+  const n = e.target.name; if (!n) return;
+  ed[n] = e.target.value; drawPreview();
+});
+$('#modal').addEventListener('click', e => {
+  if (e.target.id==='modal' || e.target.closest('[data-close]')) { $('#modal').hidden = true; return; }
+  const t = e.target.closest('[data-type]');
+  if (t){ ed.type = t.dataset.type; drawModal(); }
+});
+$('#modal').addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = m => $('#formErr').innerHTML = `<div class="err">${esc(m)}</div>`;
+  const prix = num(ed.prix), val = num(ed.val);
+  if (ed.type){
+    if (!(prix>0)) return err('Indiquez le prix de vente.');
+    if (!(val>0)) return err('Indiquez la remise.');
+    if (ed.type==='%' && val>=100) return err('La remise en % doit être inférieure à 100.');
+    if (ed.type==='DT' && val>=prix) return err('La remise en DT doit être inférieure au prix.');
+  }
+  const b = $('#saveBtn'); b.disabled = true; b.textContent = 'Enregistrement…';
+  try {
+    const j = await api('admin_save', { row: ed.r._row, nom: ed.r.nom, fields: {
+      prix: ed.prix, promo_type: ed.type, promo_valeur: ed.type ? ed.val : '', texte_promo: ed.type ? ed.label : '', fin_promo: ed.type ? ed.end : '' } });
+    const i = ROWS.findIndex(x=>x._row===ed.r._row); if (i>=0) ROWS[i] = j.row;
+    $('#modal').hidden = true; draw();
+    toast(ed.type ? 'Promo enregistrée ✓' : 'Promo retirée ✓');
+  } catch(e2){ err(e2.message); b.disabled = false; b.textContent = 'Enregistrer'; }
+});
+
+/* ---------- Changer le mot de passe ---------- */
+$('#pwdBtn').onclick = () => {
+  $('#modal').innerHTML = `<form class="mbox" id="pwForm" style="width:420px">
+    <div class="mh"><h2>Changer le mot de passe</h2><button type="button" data-close aria-label="Fermer">×</button></div>
+    <div style="padding:22px 24px;display:grid;gap:12px">
+      <div class="fld"><label>Nouveau mot de passe (8 caractères min.)</label><input class="in" type="password" id="np1" autocomplete="new-password"></div>
+      <div class="fld"><label>Confirmer</label><input class="in" type="password" id="np2" autocomplete="new-password"></div>
+      <div id="pwErr"></div>
+    </div>
+    <div class="mf"><button type="button" class="btn btn-o" data-close>Annuler</button><button class="btn btn-g">Changer</button></div>
+  </form>`;
+  $('#modal').hidden = false;
+  $('#pwForm').onsubmit = async e => {
+    e.preventDefault(); e.stopPropagation();
+    const a = $('#np1').value.trim(), b = $('#np2').value.trim();
+    const bad = m => $('#pwErr').innerHTML = `<div class="err">${esc(m)}</div>`;
+    if (a.length < 8) return bad('8 caractères minimum.');
+    if (a !== b) return bad('Les deux mots de passe sont différents.');
+    try { await api('admin_password', { nouveau: a }); PWD = a; sessionStorage.setItem('lmt_admin', a); $('#modal').hidden = true; toast('Mot de passe changé ✓'); }
+    catch(err){ bad(err.message); }
+  };
+};
+
+if (PWD) start();
+</script>
+</body>
+</html>

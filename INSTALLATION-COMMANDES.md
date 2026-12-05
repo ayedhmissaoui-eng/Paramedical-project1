@@ -94,6 +94,31 @@ L'adresse `/exec` reste la même. Google peut redemander l'autorisation (accepte
 
 ---
 
+# Page admin : les promotions
+
+La page **admin.html** du site (ex : `https://…github.io/Paramedical-project1/admin.html`) permet de mettre
+un produit en promo sans toucher au tableau : remise **en %** ou **en DT**, texte de la bande rouge
+(ex : « Livraison gratuite »), date de fin. Sur la boutique, les produits en promo ont un ruban rouge,
+l'ancien prix barré, et apparaissent dans la section **« Promos du moment »** de l'accueil et dans le menu **🔥 Promos**.
+
+## Installer (une seule fois)
+1. Recopiez le nouveau `Code.gs` dans Apps Script, enregistrez, puis
+   **Déployer → Gérer les déploiements → ✏️ → Version : Nouvelle version → Déployer** (Google peut redemander l'autorisation).
+2. Rechargez le Google Sheets : un menu **🛒 Boutique** apparaît en haut.
+3. **🛒 Boutique → Définir le mot de passe admin** : choisissez un mot de passe (8 caractères minimum).
+   Il est enregistré chiffré dans le script, il n'est jamais écrit dans les fichiers du site.
+4. Ouvrez `admin.html`, connectez-vous. À la première utilisation, 4 colonnes sont ajoutées à l'onglet Produits :
+   **Promo type**, **Promo valeur**, **Texte promo**, **Fin promo**.
+
+## Utiliser
+- Cliquez sur 🔥 à côté d'un produit → choisissez **En %** ou **En DT** → remise, texte, date de fin → **Enregistrer**.
+- Pour arrêter une promo : 🔥 → **Aucune** → Enregistrer. Une promo dont la date de fin est passée disparaît toute seule.
+- Le changement apparaît sur le site en moins d'une minute.
+- Les colonnes peuvent aussi se remplir à la main dans le tableau : Promo type = `%` ou `DT`, Promo valeur = `20`, Fin promo = `2026-12-31` ou `31/12/2026`.
+- Mot de passe oublié : refaites l'étape 3. Après 10 essais faux, la connexion est bloquée 15 minutes.
+
+---
+
 ## Au quotidien
 - Installez l'application **Google Sheets** sur le téléphone : toutes les commandes y sont.
 - Colonne **Statut** : choisissez *Nouvelle → Confirmée → En livraison → Livrée* (ou *Annulée*).
@@ -101,4 +126,4 @@ L'adresse `/exec` reste la même. Google peut redemander l'autorisation (accepte
 
 ## Limites (gratuites)
 - Environ 100 e-mails par jour avec un compte Gmail gratuit — largement suffisant pour une boutique.
-- Pas de comptes clients ni de page admin pour changer les prix (il faut pour cela Hostinger + WooCommerce).
+- Pas de comptes clients. La page admin gère les prix et les promos ; le reste du catalogue se modifie dans le tableau.

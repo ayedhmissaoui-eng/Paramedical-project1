@@ -17,6 +17,7 @@
   --r:8px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 body{font-family:Rubik,system-ui,sans-serif;color:var(--ink);background:var(--white);font-size:14px;line-height:1.5}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -140,6 +141,27 @@ svg.i{width:20px;height:20px;flex:none}
 .pager button{min-width:36px;height:36px;border-radius:6px;border:1px solid var(--line);background:#fff;font-weight:500}
 .pager button.on{background:var(--green);color:#fff;border-color:var(--green)}
 .empty{padding:60px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--r)}
+
+/* ---------- Promotions ---------- */
+.rib{position:absolute;top:18px;left:-36px;width:136px;transform:rotate(-45deg);background:#E0352B;color:#fff;text-align:center;font-weight:700;font-size:12px;padding:5px 0;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.15);pointer-events:none}
+.pband{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,#E0352B,#FF7A3D);color:#fff;text-align:center;font-weight:700;font-size:12.5px;padding:6px 8px;z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.price.sale{color:#E0352B}
+.price .old{color:var(--muted);text-decoration:line-through;font-weight:400;font-size:13px;margin-left:6px}
+.info .price .old{font-size:17px}
+.pct{display:inline-block;vertical-align:middle;background:#FDECEA;color:#E0352B;font-size:13px;font-weight:700;padding:3px 9px;border-radius:20px;margin-left:8px}
+.pend{display:inline-flex;align-items:center;gap:6px;color:#C2410C;background:#FFF4EC;border-radius:6px;padding:6px 10px;font-size:13px;font-weight:500;margin-top:8px}
+.navlinks a.hot{color:#E0352B}
+.navlinks a.hot.on,.navlinks a.hot:hover{color:#B42318}
+.psec{margin-bottom:48px}
+.phd{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(90deg,#E0352B,#FF7A3D);color:#fff;border-radius:16px;padding:22px 30px;margin-bottom:20px}
+.phd small{font-weight:600;font-size:14px}
+.phd h2{font-size:30px;font-weight:700;line-height:1.15}
+.phd a{background:#fff;color:#E0352B;font-weight:600;border-radius:10px;padding:11px 20px;white-space:nowrap}
+.phd a:hover{background:#FFF4EC}
+.prow{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 54px)/4);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+.prow .card{scroll-snap-align:start}
+@media(max-width:1100px){.prow{grid-auto-columns:calc((100% - 36px)/3)}}
+@media(max-width:700px){.prow{grid-auto-columns:62%;gap:10px}.phd{padding:18px 20px}.phd h2{font-size:23px}}
 
 /* ---------- Home ---------- */
 .hero{display:grid;grid-template-columns:250px 1fr;gap:28px;padding:20px 0}
@@ -450,6 +472,7 @@ footer .bot{border-top:1px solid rgba(255,255,255,.08);padding:16px;text-align:c
   <div class="navlinks">
     <a href="#/" data-l="home">Accueil</a>
     <a href="#/c/tous" data-l="tous">Tous les produits</a>
+    <a href="#/promos" data-l="promos" class="hot" hidden>🔥 Promos</a>
     <a href="#/nouveautes" data-l="new">Nouveautés</a>
     <a href="#/marques" data-l="brands">Nos marques</a>
     <a href="#/contact" data-l="contact">Contact</a>
@@ -567,21 +590,25 @@ let view = store.get('view', 4);
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2200); }
 
 /* ---------- Product card ---------- */
+const priceHtml = p => !p.price ? `<div class="price ask">Prix sur demande</div>`
+  : p.promo ? `<div class="price sale">${money(p.price)}<span class="old">${money(p.oldPrice)}</span></div>`
+  : `<div class="price">${money(p.price)}</div>`;
+const promos = () => PRODUCTS.filter(p => p.promo && !p.out);
 function card(p){
   const fav = favs.includes(p.id);
   const first = imgsOf(p)[0];
   return `<article class="card">
-    ${p.out ? '<span class="badge out">Rupture de stock</span>' : p.isNew ? '<span class="badge new">Nouveau</span>' : ''}
+    ${p.out ? '<span class="badge out">Rupture de stock</span>' : p.promo ? '' : p.isNew ? '<span class="badge new">Nouveau</span>' : ''}
     <div class="acts">
       <button data-fav="${p.id}" class="${fav?'fav-on':''}" aria-label="Ajouter aux favoris">${fav?I.heartF:I.heart}</button>
       <button data-go="#/p/${p.id}" aria-label="Voir le produit">${I.eye}</button>
     </div>
-    <a class="ph" href="#/p/${p.id}"><img loading="lazy" src="${img(first)}" alt="${esc(p.name)}"></a>
+    <a class="ph" href="#/p/${p.id}"><img loading="lazy" src="${img(first)}" alt="${esc(p.name)}">${p.promo && !p.out ? `<span class="rib">${p.promo.badge}</span><span class="pband">${esc(p.promo.label)} ${p.promo.badge}</span>` : ''}</a>
     <div class="bd">
       <div class="brand">${esc(p.brand || catOf(p.cat).name)}</div>
       <h3><a href="#/p/${p.id}">${esc(p.name)}</a></h3>
       <p class="desc">${esc(p.desc)}</p>
-      ${p.price ? `<div class="price">${money(p.price)}</div>` : `<div class="price ask">Prix sur demande</div>`}
+      ${priceHtml(p)}
       ${p.variants ? `<div class="dots">${p.variants.map(v=>`<i title="${esc(v.name)}" style="background:${v.col}"></i>`).join('')}</div>` : ''}
       <div class="add">${p.out ? `<button class="btn btn-o btn-sm" disabled style="opacity:.6;cursor:not-allowed">Indisponible</button>` : `<button class="btn btn-g btn-sm" data-add="${p.id}">${I.cart} Ajouter<span class="lg">au panier</span></button>`}</div>
     </div>
@@ -686,6 +713,11 @@ function home(){
       <div><i>${I.store}</i><span><b>Boutique à Tunis</b><small>Colisée Soula, Manar 2</small></span></div>
     </div>
 
+    ${promos().length ? `<section class="psec">
+      <div class="phd"><div><small>🔥 Offres limitées</small><h2>Promos du moment</h2></div><a href="#/promos">Voir toutes les promos →</a></div>
+      <div class="prow">${promos().slice(0,12).map(card).join('')}</div>
+    </section>` : ''}
+
     <section class="sec">
       <div class="sec-h"><h2>Nos catégories</h2><a href="#/c/tous">Tout voir ›</a></div>
       <div class="cats">${CATEGORIES.map(c=>{const p=PRODUCTS.find(x=>x.cat===c.id);return `<a class="cat" href="#/c/${c.id}"><img src="${img(p?imgsOf(p)[0]:'')}" alt="" loading="lazy"><span><b>${c.name}</b><small>${PRODUCTS.filter(x=>x.cat===c.id).length} produits</small></span></a>`}).join('')}</div>
@@ -732,7 +764,10 @@ function productPage(p){
       <div class="info">
         <div class="brand">${esc(p.brand || cat.name)}</div>
         <h1>${esc(p.name)}</h1>
-        ${p.price ? `<div class="price">${money(p.price)}</div>` : `<div class="price ask">Prix sur demande — contactez-nous</div>`}
+        ${!p.price ? `<div class="price ask">Prix sur demande — contactez-nous</div>`
+          : p.promo ? `<div class="price sale">${money(p.price)}<span class="old">${money(p.oldPrice)}</span><span class="pct">${p.promo.badge}</span></div>
+            <div class="pend">🔥 ${esc(p.promo.label)}${p.promo.end ? ` — offre valable jusqu'au ${p.promo.end.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}` : ''}</div>`
+          : `<div class="price">${money(p.price)}</div>`}
         ${p.out ? `<div class="stock out">Rupture de stock — contactez-nous pour la date de retour</div>` : `<div class="stock">Disponible en boutique</div>`}
         <p class="lead">${esc(p.desc)}</p>
         ${p.variants ? `<div class="vars"><b>Coloris : ${esc(vname)}</b><div class="sw">${p.variants.map((v,i)=>`<button data-var="${i}" class="${i===ppState.v?'on':''}"><i style="background:${v.col}"></i>${esc(v.name)}</button>`).join('')}</div></div>` : ''}
@@ -801,6 +836,7 @@ function render(){
       document.title = (sb?sb.name+' — ':'')+c.name+' | La Médicale de Tunisie'; }
   }
   else if (parts[0]==='p'){ const p=prodOf(parts[1]); if(!p){ location.hash='#/'; return; } html = productPage(p); document.title=p.name+' | La Médicale de Tunisie'; }
+  else if (parts[0]==='promos'){ html = listing({title:'Promos du moment', desc:'Nos offres en cours, dans la limite des stocks.', crumbs:[['Promos']], items:promos()}); nav='promos'; document.title='Promos | La Médicale de Tunisie'; }
   else if (parts[0]==='nouveautes'){ html = listing({title:'Nouveautés', desc:'Les derniers produits arrivés en boutique.', crumbs:[['Nouveautés']], items:PRODUCTS.filter(p=>p.isNew)}); nav='new'; }
   else if (parts[0]==='favoris'){ html = listing({title:'Mes favoris', desc:'Les produits que vous avez mis de côté.', crumbs:[['Favoris']], items:PRODUCTS.filter(p=>favs.includes(p.id))}); }
   else if (parts[0]==='marques'){ html = brandsPage(); nav='brands'; }
@@ -991,7 +1027,7 @@ function buildOrder(){
   const {sub, unpriced} = cartTotals();
   const ref = 'LMT-' + Date.now().toString(36).toUpperCase().slice(-6);
   const items = cart.map(c=>{ const p=prodOf(c.id); const v=p.variants?p.variants[c.v]:null;
-    return { id:p.id, name:p.name, variant:v?v.name:'', qty:c.q, price:p.price||0, img:v?v.img:imgsOf(p)[0] }; });
+    return { id:p.id, name:p.name, variant:v?v.name:'', qty:c.q, price:p.price||0, promo:p.promo?p.promo.badge:'', img:v?v.img:imgsOf(p)[0] }; });
   const boutique = co.ship==='boutique';
   return { ref, date:new Date().toISOString(), titre:co.titre, prenom:co.prenom, nom:co.nom, tel:co.tel, email:co.email,
     gouv: boutique?'—':co.gouv, ville: boutique?'—':co.ville, adresse: boutique?'Retrait en boutique (Colisée Soula, Manar 2)':`${co.adresse}${co.cp?' '+co.cp:''}`,
@@ -1124,7 +1160,7 @@ $('#totop').onclick = ()=>window.scrollTo({top:0,behavior:'smooth'});
 /* ---------- Init ---------- */
 const catMenu = CATEGORIES.map(c=>`<a href="#/c/${c.id}">${ico(c.icon)}${c.name}</a>`).join('');
 $('#navMenu').innerHTML = catMenu;
-$('#mnavBody').innerHTML = `<a href="#/">Accueil</a><a href="#/c/tous">Tous les produits</a>${catMenu}<a href="#/nouveautes">Nouveautés</a><a href="#/marques">Nos marques</a><a href="#/contact">Contact</a>`;
+$('#mnavBody').innerHTML = `<a href="#/">Accueil</a><a href="#/promos" data-l="promos" hidden style="color:#E0352B;font-weight:600">🔥 Promos</a><a href="#/c/tous">Tous les produits</a>${catMenu}<a href="#/nouveautes">Nouveautés</a><a href="#/marques">Nos marques</a><a href="#/contact">Contact</a>`;
 $('#searchCat').innerHTML += CATEGORIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
 $('#footCats').innerHTML = CATEGORIES.map(c=>`<li><a href="#/c/${c.id}">${c.name}</a></li>`).join('');
 $('#yr').textContent = new Date().getFullYear();
@@ -1134,6 +1170,26 @@ const slug = s => norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const yes = s => ['oui','yes','x','1','vrai','true'].includes(norm(String(s||'')).trim());
 const no  = s => ['non','no','0','faux','false','rupture'].includes(norm(String(s||'')).trim());
 const findCat = v => { const k = norm(String(v||'')).trim(); return CATEGORIES.find(c => c.id===k || norm(c.name)===k || slug(c.name)===slug(k)); };
+/* Promo : colonnes « Promo type » (% ou DT), « Promo valeur », « Texte promo », « Fin promo » */
+const num = s => parseFloat(String(s??'').replace(/\s/g,'').replace(',','.'));
+const fmtN = n => String(+(+n).toFixed(3)).replace('.',',');
+function parseDay(s){
+  s = String(s||'').trim(); let m;
+  if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return new Date(+m[1], m[2]-1, +m[3], 23, 59, 59);
+  if ((m = s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/))) return new Date(+m[3], m[2]-1, +m[1], 23, 59, 59);
+  return null;
+}
+function promoOf(price, type, val, label, end){
+  type = norm(String(type||'')).trim(); val = num(val);
+  if (!(price>0) || !(val>0)) return null;
+  const pct = type==='%' || type.startsWith('pour') || type==='pct', dt = ['dt','tnd'].includes(type) || type.startsWith('dinar');
+  if (!pct && !dt) return null;
+  const endD = parseDay(end);
+  if (endD && endD < new Date()) return null;                       // promo terminée
+  const final = Math.round((pct ? price*(1-val/100) : price-val) * 1000) / 1000;
+  if (!(final>0) || final>=price) return null;
+  return { final, badge: pct ? `-${fmtN(val)}%` : `-${fmtN(val)} DT`, label: String(label||'').trim() || 'PROMO', end: endD };
+}
 function rowToProduct(r){
   const name = (r.nom||'').trim(); if (!name) return null;
   const cat = findCat(r.categorie); if (!cat) { console.warn('Catégorie inconnue :', r.categorie, '→', name); return null; }
@@ -1143,6 +1199,8 @@ function rowToProduct(r){
   const list = s => String(s||'').split(/[;\n]/).map(x=>x.trim()).filter(Boolean);
   const p = { id: (r.id||'').trim() || slug(name), name, brand:(r.marque||'').trim() || undefined, cat:cat.id, sub,
     price: price>0 ? price : null, desc:(r.description||'').trim(), isNew: yes(r.nouveau), out: no(r.disponible) };
+  const promo = promoOf(p.price, r.promo_type, r.promo_valeur, r.texte_promo, r.fin_promo);
+  if (promo) { p.promo = promo; p.oldPrice = p.price; p.price = promo.final; }
   const vars = list(r.coloris).map(v => { const [n, im, col] = v.split('|').map(x=>(x||'').trim()); return n && im ? {name:n, img:im, col: col || '#B9C2C8'} : null; }).filter(Boolean);
   if (vars.length) p.variants = vars; else p.imgs = list(r.photos).length ? list(r.photos) : [''];
   const specs = list(r.caracteristiques).map(s => { const i = s.indexOf(':'); return i>0 ? [s.slice(0,i).trim(), s.slice(i+1).trim()] : null; }).filter(Boolean);
@@ -1168,11 +1226,14 @@ async function loadSheetProducts(){
     if (j.ok && j.products && j.products.length && applyProducts(j.products)) { store.set('prodCache', j.products); refreshView(); }
   } catch(e) { /* pas de connexion : on garde le catalogue intégré ou le dernier connu */ }
 }
+function updatePromoNav(){ const has = promos().length>0; document.querySelectorAll('[data-l="promos"]').forEach(a=>a.hidden=!has); }
 function refreshView(){
+  updatePromoNav();
   drawCart();
   if (!/^#\/(commande|merci)/.test(location.hash)) render();
 }
 
+updatePromoNav();
 drawCart();
 render();
 loadSheetProducts();
