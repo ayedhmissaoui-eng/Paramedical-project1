@@ -104,10 +104,10 @@ l'ancien prix barré, et apparaissent dans la section **« Promos du moment »**
 ## Installer (une seule fois)
 1. Recopiez le nouveau `Code.gs` dans Apps Script, enregistrez, puis
    **Déployer → Gérer les déploiements → ✏️ → Version : Nouvelle version → Déployer** (Google peut redemander l'autorisation).
-2. Rechargez le Google Sheets : un menu **🛒 Boutique** apparaît en haut.
-3. **🛒 Boutique → Définir le mot de passe admin** : choisissez un mot de passe (8 caractères minimum).
-   Il est enregistré chiffré dans le script, il n'est jamais écrit dans les fichiers du site.
-4. Ouvrez `admin.html`, connectez-vous. À la première utilisation, 4 colonnes sont ajoutées à l'onglet Produits :
+2. Ouvrez `admin.html` et connectez-vous avec le mot de passe de départ qui vous a été donné
+   (il n'est écrit nulle part dans les fichiers : seule son empreinte chiffrée est dans `Code.gs`).
+3. Changez-le tout de suite : bouton **Mot de passe** dans la page admin.
+4. Une fois connecté : À la première utilisation, 4 colonnes sont ajoutées à l'onglet Produits :
    **Promo type**, **Promo valeur**, **Texte promo**, **Fin promo**.
 
 ## Utiliser
@@ -115,7 +115,7 @@ l'ancien prix barré, et apparaissent dans la section **« Promos du moment »**
 - Pour arrêter une promo : 🔥 → **Aucune** → Enregistrer. Une promo dont la date de fin est passée disparaît toute seule.
 - Le changement apparaît sur le site en moins d'une minute.
 - Les colonnes peuvent aussi se remplir à la main dans le tableau : Promo type = `%` ou `DT`, Promo valeur = `20`, Fin promo = `2026-12-31` ou `31/12/2026`.
-- Mot de passe oublié : refaites l'étape 3. Après 10 essais faux, la connexion est bloquée 15 minutes.
+- Mot de passe oublié : dans le Google Sheets, menu **🛒 Boutique → Définir le mot de passe admin**. Après 10 essais faux, la connexion est bloquée 15 minutes.
 
 ---
 

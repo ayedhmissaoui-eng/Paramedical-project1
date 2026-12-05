@@ -102,6 +102,9 @@ function onEdit(e) {
  *  Il est enregistré chiffré dans les propriétés du script, jamais dans ce fichier.
  * ============================================================ */
 const COLONNES_PROMO = ['Promo type', 'Promo valeur', 'Texte promo', 'Fin promo'];
+// Mot de passe de départ (seule son empreinte chiffrée est ici). Remplacé dès qu'on le change depuis la page admin.
+const ADMIN_SEL_DEFAUT  = 'a52b9822cd2fae96f7c8502f';
+const ADMIN_HASH_DEFAUT = 'R9+mNS5zW702xTbJg4VGGODzd0cXXI0B5xP3Gp7Y4xY=';
 const CHAMPS_MODIFIABLES = ['prix', 'promo_type', 'promo_valeur', 'texte_promo', 'fin_promo'];
 
 function onOpen() {
@@ -129,8 +132,7 @@ function hash_(sel, p) {
 
 function admin_(o) {
   const props = PropertiesService.getScriptProperties();
-  const sel = props.getProperty('ADMIN_SEL'), attendu = props.getProperty('ADMIN_HASH');
-  if (!sel || !attendu) return json_({ ok: false, error: 'NO_PASSWORD' });
+  const sel = props.getProperty('ADMIN_SEL') || ADMIN_SEL_DEFAUT, attendu = props.getProperty('ADMIN_HASH') || ADMIN_HASH_DEFAUT;
   const cache = CacheService.getScriptCache();
   const essais = Number(cache.get('admin_essais') || 0);
   if (essais >= 10) return json_({ ok: false, error: 'Trop d’essais. Réessayez dans 15 minutes.' });
